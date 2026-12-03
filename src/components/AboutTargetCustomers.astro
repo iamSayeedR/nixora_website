@@ -1,0 +1,406 @@
+---
+const segments = [
+  {
+    role: "Individual Developers",
+    badge: "Solo Builders",
+    headline: "Zero-friction deployments for AI-assisted engineers",
+    description: "Developers generating apps with Cursor, Claude, or Codex who want instant live URLs without wrestling with Dockerfiles, port mappings, or reverse proxies.",
+    highlights: ["Single CLI command (nixora deploy)", "Instant public HTTPS URL", "Automatic runtime detection"]
+  },
+  {
+    role: "AI-Native Startups",
+    badge: "High Velocity",
+    headline: "Ship dozens of services without a dedicated DevOps hire",
+    description: "Fast-moving teams shipping multiple apps, landing pages, and agent services weekly without having to configure cloud networking or infrastructure plumbing.",
+    highlights: ["Multi-service support", "Isolated container sandboxes", "Predictable compute costs"]
+  },
+  {
+    role: "Engineering Teams",
+    badge: "Team Consistency",
+    headline: "Standardized environments across every application",
+    description: "Teams that need reliable preview environments, unified build pipelines, and automated root-cause diagnosis when deployments fail.",
+    highlights: ["Shared environment variables", "Consistent production builds", "Instant diagnostic guidance"]
+  },
+  {
+    role: "AI Agent Developers",
+    badge: "Emerging Workloads",
+    headline: "Production runtime for autonomous agents & MCP servers",
+    description: "Builders developing long-running agents, Model Context Protocol (MCP) servers, and tool execution sandboxes that require stable compute and persistent networking.",
+    highlights: ["Persistent background compute", "MCP server connectivity", "Continuous uptime monitoring"]
+  },
+  {
+    role: "Enterprise Teams",
+    badge: "Governance & Control",
+    headline: "Centralized operational control plane for company software",
+    description: "Organizations seeking to integrate AI-generated software workflows with existing enterprise security controls, CI/CD pipelines, and infrastructure governance.",
+    highlights: ["Centralized observability", "Resource quota enforcement", "Enterprise audit integration"]
+  }
+];
+---
+
+<section id="customers" class="target-customers-section">
+  <div class="target-container">
+
+    <!-- Header -->
+    <header class="target-header">
+      <div class="target-kicker-pill">
+        <span class="kicker-dot"></span>
+        <span>Target Customers</span>
+      </div>
+      <h2 class="target-headline">
+        Who Nixora is built for.
+      </h2>
+      <p class="target-subhead">
+        From solo founders shipping prototypes in minutes to engineering teams managing fleets of services, Nixora provides the operational foundation.
+      </p>
+    </header>
+
+    <!-- Cards Grid -->
+    <div class="segments-grid">
+      {segments.map((segment, index) => (
+        <article class={`segment-card ${index === 0 || index === 1 ? 'card-featured' : ''}`}>
+          <div class="card-top-row">
+            <span class="segment-role">{segment.role}</span>
+            <span class="segment-badge">{segment.badge}</span>
+          </div>
+
+          <h3 class="segment-headline">{segment.headline}</h3>
+          
+          <p class="segment-desc">{segment.description}</p>
+
+          <ul class="segment-highlights" aria-label="Key Capabilities">
+            {segment.highlights.map((item) => (
+              <li>
+                <span class="check-bullet">✓</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <!-- Bottom Action Row -->
+    <div class="target-action-box">
+      <div class="action-text">
+        <p class="action-note">
+          Have an architecture question or need custom deployment support for your team?
+        </p>
+      </div>
+      <div class="action-buttons">
+        <a href="/product" class="btn-primary">
+          Explore Product Capabilities
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+        <a href="https://calendly.com/ceo-nixora/30min" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          Book Founder Call →
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .target-customers-section {
+    position: relative;
+    padding: 6rem 1.5rem;
+    color: #f4f4f6;
+    box-sizing: border-box;
+  }
+
+  .target-container {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+  }
+
+  /* Header */
+  .target-header {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .target-kicker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    border-radius: 9999px;
+    background: rgba(167, 139, 250, 0.08);
+    color: #c4b5fd;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+  }
+
+  .target-headline {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+  }
+
+  .target-subhead {
+    margin: 0;
+    color: #a1a1aa;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  /* Grid */
+  .segments-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.5rem;
+  }
+
+  .segment-card {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    background: #101217;
+    box-sizing: border-box;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .segment-card:nth-child(4),
+  .segment-card:nth-child(5) {
+    grid-column: span 3;
+  }
+
+  .segment-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .card-featured {
+    border-color: rgba(167, 139, 250, 0.2);
+    background: #12141c;
+  }
+
+  .card-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .segment-role {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #c4b5fd;
+    letter-spacing: -0.01em;
+  }
+
+  .segment-badge {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #a1a1aa;
+  }
+
+  .card-featured .segment-badge {
+    background: rgba(167, 139, 250, 0.12);
+    color: #c4b5fd;
+  }
+
+  .segment-headline {
+    margin: 0 0 0.85rem;
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+  }
+
+  .segment-desc {
+    margin: 0 0 1.5rem;
+    color: #8e9099;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    flex-grow: 1;
+  }
+
+  .segment-highlights {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .segment-highlights li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: #a1a1aa;
+    line-height: 1.5;
+  }
+
+  .check-bullet {
+    color: #4ade80;
+    font-size: 0.75rem;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+
+  /* Bottom Action Box */
+  .target-action-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 1.75rem 2.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: #0d0f14;
+    box-sizing: border-box;
+  }
+
+  .action-note {
+    margin: 0;
+    color: #a1a1aa;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    border-radius: 8px;
+    background: #171822;
+    color: #f4f4f6;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    border-color: rgba(167, 139, 250, 0.6);
+    background: #1f2130;
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.65rem 1.15rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    background: transparent;
+    color: #f4f4f6;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .segments-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .segment-card,
+    .segment-card:nth-child(4),
+    .segment-card:nth-child(5) {
+      grid-column: span 1;
+    }
+
+    .segment-card:nth-child(5) {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .target-customers-section {
+      padding: 4rem 1.25rem;
+    }
+
+    .segments-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .segment-card,
+    .segment-card:nth-child(4),
+    .segment-card:nth-child(5) {
+      grid-column: span 1;
+    }
+
+    .target-action-box {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1.5rem;
+    }
+
+    .action-buttons {
+      width: 100%;
+      flex-direction: column;
+    }
+
+    .btn-primary, .btn-secondary {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

@@ -1,0 +1,167 @@
+---
+import ResourceArticleLayout from "../../layouts/ResourceArticleLayout.astro";
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://nixora.co.in/resources/cli-deployment-guide/"
+  },
+  "headline": "Zero-Config CLI Deployment for AI-Generated Applications",
+  "description": "A technical guide on how Nixora CLI automates containerization, compute provisioning, HTTPS setup, and deployment diagnostics for AI-generated code.",
+  "image": "https://nixora.co.in/og-image-v2.png",
+  "author": {
+    "@type": "Person",
+    "name": "Sayeed Rizwan",
+    "jobTitle": "Founder",
+    "sameAs": "https://www.linkedin.com/in/sayeedrizwan/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Nixora",
+    "url": "https://nixora.co.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://nixora.co.in/logo-full.jpg"
+    }
+  },
+  "datePublished": "2026-08-24",
+  "dateModified": "2026-11-08"
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nixora.co.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Resources", "item": "https://nixora.co.in/resources/" },
+    { "@type": "ListItem", "position": 3, "name": "CLI Deployment Guide", "item": "https://nixora.co.in/resources/cli-deployment-guide/" }
+  ]
+};
+---
+
+<ResourceArticleLayout
+  title="Zero-Config CLI Deployment Guide | Nixora Resources"
+  description="Technical guide on automating containerization, compute provisioning, HTTPS deployment, and diagnostics for AI-generated code via CLI."
+  jsonLd={[articleSchema, breadcrumbSchema]}
+  category="CLI deployment"
+  date="September 2026"
+  readTime="4 min read"
+  headline="Zero-Config CLI Deployment for AI-Generated Code"
+  lead="Nixora is the control plane for AI-generated software and AI agents: deployment (along with diagnosis) is the first capability that's live today, not the entire scope of the product."
+  authorName="Sayeed Rizwan"
+  authorDescription="Founder, Nixora"
+>
+  <section class="article-section">
+    <div>
+      <h2 class="section-heading">The Challenge of Deploying AI Code</h2>
+      <div class="section-divider"></div>
+    </div>
+    <p class="article-paragraph">
+      AI coding agents such as Claude Code, Cursor, Codex, and Gemini allow developers to build full-stack web applications in minutes. However, shipping that generated code to a live production URL traditionally requires writing a custom Dockerfile, configuring cloud compute ports, managing TLS certificates, and handling host routing. Nixora bridges local code generation and persistent cloud hosting directly from your terminal.
+    </p>
+  </section>
+
+  <section class="article-section">
+    <div>
+      <h2 class="section-heading">CLI Execution Sequence</h2>
+      <div class="section-divider"></div>
+    </div>
+    <p class="article-paragraph">
+      Here is how the Nixora CLI operates in your local terminal:
+    </p>
+
+    <pre class="article-code-block"><code># 1. Install global CLI agent
+$ pip install nixora
+
+# 2. Authenticate CLI (Waitlist Approved)
+$ nixora login
+
+# 3. Initialize project configuration
+$ nixora init
+
+# 4. Build &amp; deploy to managed cloud
+$ nixora deploy
+✔ Container image built automatically
+✔ Compute provisioned
+✔ HTTPS TLS certificate issued
+✔ Live: https://my-app.nixora.co.in</code></pre>
+  </section>
+
+  <section class="article-section">
+    <div>
+      <h2 class="section-heading">Core CLI Commands Live Today</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="hairline-list">
+      <div class="hairline-row">
+        <span class="row-num">01</span>
+        <div class="row-body">
+          <h3 class="card-heading">nixora init</h3>
+          <p class="card-paragraph">Creates local project configuration (<code>nixora.json</code>).</p>
+        </div>
+      </div>
+      <div class="hairline-row">
+        <span class="row-num">02</span>
+        <div class="row-body">
+          <h3 class="card-heading">nixora deploy</h3>
+          <p class="card-paragraph">Scans project files, detects runtime, containerizes without Dockerfile, provisions compute, issues TLS certificates, and routes traffic.</p>
+        </div>
+      </div>
+      <div class="hairline-row">
+        <span class="row-num">03</span>
+        <div class="row-body">
+          <h3 class="card-heading">nixora diagnose</h3>
+          <p class="card-paragraph">Analyzes deployment failures, explaining why an AI-generated build failed and offering exact configuration fixes.</p>
+        </div>
+      </div>
+      <div class="hairline-row">
+        <span class="row-num">04</span>
+        <div class="row-body">
+          <h3 class="card-heading">nixora status</h3>
+          <p class="card-paragraph">Displays container state, deployment health, and public routing endpoint.</p>
+        </div>
+      </div>
+      <div class="hairline-row">
+        <span class="row-num">05</span>
+        <div class="row-body">
+          <h3 class="card-heading">nixora logs</h3>
+          <p class="card-paragraph">Streams real-time container logs directly to your terminal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="article-section">
+    <div>
+      <h2 class="section-heading">Runtime Detection &amp; Environment Handling</h2>
+      <div class="section-divider"></div>
+    </div>
+    <ul class="article-list">
+      <li><strong>Runtime Detection:</strong> Nixora scans project files to detect framework runtime (Node.js, Python, Go, or custom Dockerfile) and entry point scripts.</li>
+      <li><strong>Environment Variables:</strong> Reads configuration from local <code>.env</code> files or project settings and provisions them securely.</li>
+      <li><strong>Port Binding:</strong> Automatically detects application listening ports, binds process to <code>0.0.0.0</code>, and maps public HTTPS routing.</li>
+      <li><strong>HTTPS &amp; DNS Attachment:</strong> Generates TLS certificates and maps public routing automatically.</li>
+    </ul>
+  </section>
+
+  <section class="article-cta">
+    <h2 class="cta-heading">Related Reading</h2>
+    <div class="cta-content">
+      <p class="article-paragraph">
+        Explore Nixora's full product architecture or compare Nixora with traditional cloud infrastructure.
+      </p>
+    </div>
+    <div class="cta-footer">
+      <a href="/#early-access" class="shiny-cta cta-primary-btn">
+        <span>Join the waitlist</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16">
+          <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+        </svg>
+      </a>
+      <a href="/product/" class="resources-link">Explore Nixora Product Architecture →</a>
+      <a href="/compare/" class="resources-link">Compare Nixora vs Traditional Cloud →</a>
+    </div>
+  </section>
+</ResourceArticleLayout>

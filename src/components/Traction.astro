@@ -1,0 +1,305 @@
+---
+const stats = [
+  {
+    value: "65",
+    target: "65",
+    label: "CLI Installs",
+    color: "#a78bfa",
+  },
+  {
+    value: "47",
+    target: "47",
+    label: "Real Deployments",
+    color: "#a78bfa",
+  },
+  {
+    value: "150+",
+    target: "150",
+    suffix: "+",
+    label: "Early Access Signups",
+    color: "#a78bfa",
+  },
+  {
+    value: "2",
+    target: "2",
+    label: "LOIs",
+    color: "#a78bfa",
+  },
+];
+---
+
+<section id="traction" class="traction-section">
+  <div class="traction-container">
+    <p class="traction-caption">
+      Building since July 2026 · CLI launched August 2026
+    </p>
+
+    <div class="traction-grid traction-mockup">
+      {stats.map((stat) => (
+        <div class="stat-card" data-no-anim>
+          <div class="stat-number-wrap">
+            <div
+              class="stat-number"
+              data-target={stat.target}
+              data-suffix={stat.suffix || ""}
+            >
+              {stat.value}
+            </div>
+          </div>
+
+          <div class="stat-label">{stat.label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function initTractionSection() {
+    const section = document.querySelector<HTMLElement>("#traction");
+    if (!section) return;
+
+    const grid = section.querySelector<HTMLElement>(".traction-grid");
+    const counters = Array.from(
+      section.querySelectorAll<HTMLElement>(".stat-number[data-target]")
+    );
+
+    if (!grid) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const setFinalValue = (el: HTMLElement) => {
+      el.textContent =
+        (el.dataset.target || "0") + (el.dataset.suffix || "");
+    };
+
+    if (reducedMotion) {
+      counters.forEach(setFinalValue);
+      return;
+    }
+
+    // ---------- Count-up ----------
+    const started = new WeakSet<HTMLElement>();
+
+    const animateCounter = (el: HTMLElement) => {
+      if (started.has(el)) return;
+      started.add(el);
+
+      const target = Number(el.dataset.target || 0);
+      const suffix = el.dataset.suffix || "";
+      const duration = 1800;
+      const startTime = performance.now();
+
+      const update = (now: number) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target) + suffix;
+
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          setFinalValue(el);
+        }
+      };
+
+      requestAnimationFrame(update);
+    };
+
+    // Numbers 0 se shuru (block abhi hidden hai, to koi jump nahi dikhega)
+    counters.forEach((el) => {
+      el.textContent = "0" + (el.dataset.suffix || "");
+    });
+
+    // ---------- Poora block: scroll se pehle gayab, scroll par dhundhla se sharp ----------
+    // Grid aur uska content ek hi tween me, to chaaron cards barabar dikhte hain
+    gsap.fromTo(
+      grid,
+      { opacity: 0, filter: "blur(8px)" },
+      {
+        opacity: 1,
+        filter: "blur(0px)",
+        ease: "none",
+        scrollTrigger: {
+          trigger: grid,
+          start: "top 96%",
+          end: "top 55%",
+          scrub: 0.6,
+          onLeave: () => gsap.set(grid, { clearProps: "filter" }),
+        },
+      }
+    );
+
+    // ---------- Counter tab chale jab block kaafi sharp ho jaye ----------
+    ScrollTrigger.create({
+      trigger: grid,
+      start: "top 65%",
+      once: true,
+      onEnter: () => counters.forEach(animateCounter),
+    });
+  }
+
+  initTractionSection();
+  document.addEventListener("astro:page-load", initTractionSection);
+</script>
+
+<style>
+  .traction-section {
+    position: relative;
+    overflow: clip;
+    padding: 4.5rem 1.25rem;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .traction-tint {
+    display: none;
+  }
+
+  .traction-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+  }
+
+  .traction-caption {
+    margin: 0 0 2.5rem;
+    color: #71717a;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+  }
+
+  .traction-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .stat-card {
+    position: relative;
+    min-width: 0;
+    min-height: 160px;
+    padding: 1.75rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background: #0f1015;
+    transition: background 150ms ease;
+  }
+
+  .stat-card:hover {
+    background: #13151c;
+  }
+
+  .stat-number-wrap {
+    min-height: 60px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stat-number {
+    font-size: clamp(2rem, 3.5vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+    color: #f4f4f6;
+  }
+
+  .stat-label {
+    max-width: 180px;
+    color: #a1a1aa;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  @media (min-width: 640px) {
+    .traction-section {
+      padding: 5rem 2rem;
+    }
+
+    .stat-card {
+      min-height: 210px;
+      padding: 2.25rem 1.25rem;
+    }
+
+    .stat-number-wrap {
+      min-height: 90px;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .traction-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat-card {
+      min-height: 175px;
+    }
+
+    .stat-card:nth-child(odd) {
+      border-right: 1px solid #1f1f1f;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .traction-section {
+      padding: 3.5rem 1rem;
+    }
+
+    .traction-caption {
+      max-width: 300px;
+      margin: 0 auto 2rem;
+      font-size: 0.65rem;
+    }
+
+    .stat-card {
+      min-height: 155px;
+      padding: 1.5rem 0.5rem;
+      gap: 0.75rem;
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.07em;
+    }
+  }
+
+  /* Reduced Motion */
+
+  @media (prefers-reduced-motion: reduce) {
+    .stat-card {
+      transition: none;
+    }
+
+    .stat-highlight-sweep {
+      animation: none;
+      background-position: center;
+    }
+  }
+</style>

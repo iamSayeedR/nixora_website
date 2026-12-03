@@ -1,0 +1,315 @@
+---
+const stages = [
+  {
+    stage: "Stage 1",
+    status: "Live today",
+    live: true,
+    title: "Deployment",
+    description: "CLI-driven deployments, failure diagnostics, and shareable live HTTPS endpoints.",
+  },
+  {
+    stage: "Stage 2",
+    status: "Next",
+    live: false,
+    title: "Lifecycle management",
+    description: "Structured MCP agent access, build history, and continuous deployment workflows.",
+  },
+  {
+    stage: "Stage 3",
+    status: "Roadmap",
+    live: false,
+    title: "Control plane",
+    description: "Unified observability, traffic routing, scaling policies, and team governance.",
+  },
+  {
+    stage: "Stage 4",
+    status: "Roadmap",
+    live: false,
+    title: "Autonomous operations",
+    description: "Policy-bounded self-healing, automated rollbacks, and continuous verification.",
+  },
+];
+---
+
+<section id="product-evolution" class="evolution-section">
+  <div class="evolution-container">
+    <div class="section-header">
+      <div class="section-kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>Product evolution</span>
+      </div>
+      <h2 class="section-title">From single-command deploy to autonomous operations</h2>
+      <p class="section-subtitle">
+        Nixora starts with reliable deployment and diagnosis today, expanding stage by stage into a full AI-native control plane.
+      </p>
+    </div>
+
+    <div class="evolution-board" id="evolution-board">
+      <div class="evo-track-wrap" aria-hidden="true">
+        <div class="evo-track-bg"></div>
+        <div class="evo-track-fill" id="evo-track-fill"></div>
+      </div>
+
+      <div class="stages-grid">
+        {
+          stages.map((item, idx) => (
+            <button
+              type="button"
+              class={`stage-card ${idx === 0 ? "is-active" : ""}`}
+              data-evo-index={idx}
+            >
+              <div class="stage-top">
+                <span class="stage-num">{item.stage}</span>
+                <span class={`stage-status ${item.live ? "is-live" : ""}`}>
+                  {item.live && <span class="status-dot" aria-hidden="true"></span>}
+                  {item.status}
+                </span>
+              </div>
+              <h3 class="stage-title">{item.title}</h3>
+              <p class="stage-desc">{item.description}</p>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const board = document.getElementById("evolution-board");
+    if (!board) return;
+
+    const cards = Array.from(board.querySelectorAll<HTMLButtonElement>("[data-evo-index]"));
+    const fill = document.getElementById("evo-track-fill");
+    if (!cards.length) return;
+
+    let current = 0;
+    let userLocked = false;
+    let timer: ReturnType<typeof setInterval> | null = null;
+
+    function setActive(index: number) {
+      current = index;
+      cards.forEach((card, i) => {
+        card.classList.toggle("is-active", i === index);
+        card.classList.toggle("is-passed", i <= index);
+      });
+      if (fill) {
+        fill.style.width = `${((index + 1) / cards.length) * 100}%`;
+      }
+    }
+
+    function startLoop() {
+      if (userLocked || timer) return;
+      timer = setInterval(() => {
+        setActive((current + 1) % cards.length);
+      }, 2000);
+    }
+
+    function stopLoop() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    cards.forEach((card, idx) => {
+      card.addEventListener("click", () => {
+        userLocked = true;
+        stopLoop();
+        setActive(idx);
+      });
+    });
+
+    setActive(0);
+    startLoop();
+  })();
+</script>
+
+<style>
+  .evolution-section {
+    padding: 5.5rem 1.5rem;
+  }
+
+  .evolution-container {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 2.75rem;
+  }
+
+  .section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.8125rem;
+    color: #cbd5e1;
+    margin-bottom: 1.25rem;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #a78bfa;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: #f8fafc;
+    margin: 0 0 0.85rem;
+    line-height: 1.15;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  .evolution-board {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 1.25rem;
+  }
+
+  .evo-track-wrap {
+    position: relative;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-bottom: 1.1rem;
+  }
+
+  .evo-track-fill {
+    height: 100%;
+    width: 25%;
+    background: linear-gradient(90deg, #4ade80, #a78bfa);
+    transition: width 0.4s ease;
+  }
+
+  .stages-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .stage-card {
+    text-align: left;
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 1.15rem;
+    cursor: pointer;
+    transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .stage-card:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .stage-card.is-active {
+    background: #161a24;
+    border-color: rgba(167, 139, 250, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .stage-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .stage-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    color: #94a3b8;
+  }
+
+  .stage-card.is-active .stage-num {
+    color: #c4b5fd;
+  }
+
+  .stage-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+  }
+
+  .stage-status.is-live {
+    background: rgba(74, 222, 128, 0.1);
+    border-color: rgba(74, 222, 128, 0.28);
+    color: #86efac;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #4ade80;
+  }
+
+  .stage-title {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: #f8fafc;
+    margin: 0;
+  }
+
+  .stage-desc {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  @media (max-width: 960px) {
+    .stages-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .evolution-section {
+      padding: 4rem 1rem;
+    }
+
+    .evolution-board {
+      padding: 0.9rem;
+    }
+
+    .stages-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .evo-track-fill,
+    .stage-card {
+      transition: none;
+    }
+  }
+</style>

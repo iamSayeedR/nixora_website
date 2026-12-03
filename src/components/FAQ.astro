@@ -1,0 +1,1006 @@
+---
+const categories = [
+  {
+    id: "fundamentals",
+    label: "Fundamentals",
+    questions: [
+      {
+        id: "what-is-nixora",
+        question: "What is Nixora?",
+        answer:
+          "Nixora is building the control plane for AI-generated software and AI agents. It aims to help developers deploy, operate, monitor, troubleshoot, and manage applications and agents throughout their lifecycle. Nixora is starting with application deployment and deployment failure diagnosis, with a broader vision of infrastructure and operational management.",
+      },
+      {
+        id: "what-problem-does-nixora-solve",
+        question: "What problem does Nixora solve?",
+        answer:
+          "AI coding tools make it easier to create software, but deploying and maintaining applications and AI agents remains complex. Developers still need to manage infrastructure, dependencies, configuration, databases, networking, monitoring, and troubleshooting. Nixora aims to simplify these tasks through a unified platform for managing AI-generated software and agents.",
+      },
+      {
+        id: "is-nixora-a-hosting-provider",
+        question: "Is Nixora a hosting provider?",
+        answer:
+          "Nixora includes managed application deployment and hosting as part of its initial product experience. However, its broader ambition is not simply to provide hosting. Nixora is building a control plane that aims to manage deployment, operations, monitoring, troubleshooting, scaling, and the lifecycle of AI-generated software and agents.",
+      },
+      {
+        id: "who-is-nixora-built-for",
+        question: "Who is Nixora built for?",
+        answer:
+          "Nixora is being built for individual developers, technical founders, AI-native startups, engineering teams, and organizations creating applications and AI agents with AI coding tools. Its goal is to reduce the operational complexity involved in deploying and managing the software and agents they create.",
+      },
+      {
+        id: "how-is-nixora-different-from-traditional-deployment-platforms",
+        question:
+          "How is Nixora different from traditional deployment platforms?",
+        answer:
+          "Traditional deployment platforms primarily focus on getting applications running on infrastructure. Nixora's broader ambition is to provide a control plane for AI-generated software and agents, expanding from deployment into agent workflows, monitoring, troubleshooting, lifecycle management, governance, and autonomous operations.",
+      },
+    ],
+  },
+  {
+    id: "deployment",
+    label: "Deployment & Access",
+    questions: [
+      {
+        id: "how-does-nixora-deploy-ai-generated-software",
+        question: "How does Nixora deploy AI-generated software and AI agents?",
+        answer:
+          "Nixora's initial product uses a CLI-based workflow to deploy applications from GitHub. Its deployment experience is designed to handle application setup, container building, hosting, and HTTPS configuration. Nixora also focuses on diagnosing deployment failures and helping developers understand what needs to be fixed.",
+      },
+      {
+        id: "does-nixora-support-frontend-and-backend-applications",
+        question: "Does Nixora support frontend and backend applications?",
+        answer:
+          "Nixora's product direction includes deployment support for frontend applications, backend services, APIs, and applications built with different programming languages and frameworks. Its current product starts with GitHub-based application deployment. Support for additional frameworks and deployment configurations must be verified against the current implementation.",
+      },
+      {
+        id: "is-nixora-available-today",
+        question: "Is Nixora available today?",
+        answer:
+          "Nixora has developed an initial CLI-based product focused on application deployment and deployment failure diagnosis. CLI access is currently closed while the team strengthens its infrastructure, hardens the architecture, and develops the broader platform. Interested users can follow the official website for access and product updates.",
+      },
+      {
+        id: "how-can-i-get-early-access-to-nixora",
+        question: "How can I get early access to Nixora?",
+        answer:
+          "Interested developers and teams can visit Nixora's website and use the official early-access or contact option available on the website. CLI access is currently closed while Nixora strengthens its infrastructure and develops the broader product.",
+        link: true,
+      },
+    ],
+  },
+  {
+    id: "agents-integrations",
+    label: "AI Agents & Integrations",
+    questions: [
+      {
+        id: "can-nixora-deploy-ai-agents",
+        question: "Can Nixora deploy AI agents?",
+        answer:
+          "Nixora's long-term product vision includes deploying and managing AI agents as running workloads. The goal is to help developers move agents beyond local scripts and prototypes into production environments. Agent deployment, runtime management, and lifecycle capabilities are roadmap areas and should not be presented as fully available today.",
+      },
+      {
+        id: "how-will-nixora-test-ai-agents",
+        question: "How will Nixora test AI agents?",
+        answer:
+          "Nixora aims to provide agent evaluation capabilities that help developers understand whether their agents work reliably. Planned evaluation areas include task completion, tool usage, policy compliance, failure handling, latency, and execution costs. The objective is to help teams identify unreliable agent behavior before and after deployment.",
+      },
+      {
+        id: "what-is-the-nixora-ai-companion",
+        question: "What is the Nixora AI Companion?",
+        answer:
+          "The Nixora AI Companion is designed to help users understand, troubleshoot, and manage their applications and AI agents. It is intended to provide explanations, recommend solutions, guide users through operational tasks, and eventually execute authorized actions within user-defined permissions.",
+      },
+      {
+        id: "how-does-the-nixora-ai-companion-work",
+        question: "How does the Nixora AI Companion work?",
+        answer:
+          "The AI Companion is designed around three levels of assistance:\n\n• Advice-only mode: Explains problems and recommends solutions while the user performs the actions.\n• Guided mode: Helps users through troubleshooting and deployment workflows, requesting confirmation when necessary.\n• Autonomous mode: The long-term vision is to let the Companion perform authorized tasks, verify the results, and report the actions it completed.\n\nThese modes must be presented as planned product capabilities unless verified in the current implementation.",
+      },
+      {
+        id: "what-is-the-nixora-mcp-server",
+        question: "What is the Nixora MCP server?",
+        answer:
+          "Nixora plans to provide an MCP server that allows compatible AI coding agents to interact with Nixora directly. This is intended to let agents request deployment workflows programmatically instead of requiring developers to manually transfer work between coding tools and deployment platforms. Planned controls include per-agent permissions and audit trails.",
+      },
+      {
+        id: "can-ai-coding-agents-deploy-software-through-nixora",
+        question: "Can AI coding agents deploy software and AI agents through Nixora?",
+        answer:
+          "Nixora's upcoming MCP integration is intended to let compatible AI coding agents request application deployments directly. For example, an agent could generate an application, request a deployment through Nixora, and receive deployment feedback. The broader goal is to make Nixora an infrastructure deployment target for AI-powered development workflows.",
+      },
+    ],
+  },
+  {
+    id: "roadmap",
+    label: "Roadmap & Operations",
+    questions: [
+      {
+        id: "does-nixora-monitor-applications-and-ai-agents",
+        question: "Does Nixora monitor applications and AI agents?",
+        answer:
+          "Application and agent monitoring and observability are part of Nixora's longer-term roadmap. The goal is to help users understand workload health, inspect operational information, identify failures, and troubleshoot problems. These capabilities are intended to expand Nixora beyond its current deployment and deployment-diagnosis starting point.",
+      },
+      {
+        id: "can-nixora-automatically-scale-applications-and-agents",
+        question: "Can Nixora automatically scale applications and agents?",
+        answer:
+          "Nixora's long-term vision includes workload scaling and resource optimization. For example, an application or supported agent workload could receive additional compute resources when demand increases and reduce resources when demand falls. This requires infrastructure orchestration and supported provider integrations, and should not be represented as currently available without implementation evidence.",
+      },
+      {
+        id: "does-nixora-support-load-balancing",
+        question: "Does Nixora support load balancing?",
+        answer:
+          "Load balancing is part of the broader infrastructure-management vision. The objective is to help applications distribute traffic across multiple instances and maintain reliability as workloads grow. Actual availability will depend on implemented orchestration capabilities and supported infrastructure integrations.",
+      },
+      {
+        id: "can-nixora-manage-multiple-applications-and-ai-agents",
+        question: "Can Nixora manage multiple applications and AI agents?",
+        answer:
+          "Nixora's long-term vision includes fleet management for multiple applications and agents. This would give teams a unified way to view, deploy, monitor, govern, and manage their workloads rather than handling every application and agent independently.",
+      },
+      {
+        id: "does-nixora-support-multiple-cloud-providers",
+        question: "Does Nixora support multiple cloud providers?",
+        answer:
+          "Nixora aims to provide a unified management layer across supported infrastructure providers. The goal is to reduce infrastructure fragmentation and make it easier to manage applications and agents through a common interface. Provider support and workload portability depend on the integrations and capabilities actually implemented.",
+      },
+      {
+        id: "can-nixora-integrate-with-existing-ci-cd-pipelines",
+        question: "Can Nixora integrate with existing CI/CD pipelines?",
+        answer:
+          "Integration with existing CI/CD workflows is part of the broader product direction. Nixora aims to complement existing development and release processes rather than require every engineering team to replace its current tools. Specific integrations, including Jenkins and other pipeline systems, should only be advertised when implemented and verified.",
+      },
+      {
+        id: "does-nixora-offer-a-web-dashboard",
+        question: "Does Nixora offer a web dashboard?",
+        answer:
+          "A web dashboard is part of Nixora's planned product development. The initial product is CLI-based and designed for technical users. The planned web interface aims to make application and infrastructure management more accessible through a visual experience.",
+      },
+      {
+        id: "what-is-nixoras-long-term-vision",
+        question: "What is Nixora's long-term vision?",
+        answer:
+          "Nixora aims to become the operational control plane for AI-generated software and AI agents. As AI makes software creation faster, the number of applications and agents that need to be deployed and maintained will grow. Nixora aims to simplify their deployment, operation, monitoring, troubleshooting, scaling, governance, and lifecycle management.",
+      },
+    ],
+  },
+];
+
+const getAnswerId = (id) =>
+  id === "what-is-nixora" ? "what-is-nixora-answer" : `answer-${id}`;
+---
+
+<section class="faq-section" id="faq">
+
+  <div class="faq-container">
+    <header class="faq-heading" data-reveal>
+      <div class="faq-kicker-pill">
+        <span class="kicker-dot"></span>
+        <span>Knowledge base</span>
+      </div>
+      <h2>Nixora, explained</h2>
+      <p>
+        Learn how Nixora approaches application deployment, diagnosis, AI agents, infrastructure, and the road ahead.
+      </p>
+    </header>
+
+    <!-- Tabs wrapper for centered, balanced layout with smooth swipe support -->
+    <div class="faq-tabs-wrapper" data-reveal>
+      <div
+        class="faq-tabs"
+        role="tablist"
+        aria-label="FAQ categories"
+      >
+        {categories.map((category, index) => (
+          <button
+            class:list={["faq-tab", { active: index === 0 }]}
+            type="button"
+            role="tab"
+            aria-selected={index === 0 ? "true" : "false"}
+            aria-controls={`faq-panel-${category.id}`}
+            id={`faq-tab-${category.id}`}
+            data-faq-tab={category.id}
+          >
+            <span>{category.label}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+      <div class="faq-content">
+        {categories.map((category, index) => (
+          <div
+            class="faq-panel"
+            id={`faq-panel-${category.id}`}
+            role="tabpanel"
+            aria-labelledby={`faq-tab-${category.id}`}
+            data-faq-panel={category.id}
+            hidden={index !== 0}
+          >
+            <div class="faq-list">
+              {category.questions.map((item) => (
+                <details class="faq-item" data-reveal>
+                  <summary class="faq-question">
+                    <h3 id={item.id}>{item.question}</h3>
+                    <span class="faq-chevron" aria-hidden="true"></span>
+                  </summary>
+
+                  <div class="faq-answer" id={getAnswerId(item.id)}>
+                    <p>
+                      {item.link ? (
+                        <>
+                          Interested developers and teams can visit{" "}
+                          <a
+                            href="https://nixora.co.in/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Nixora&apos;s website
+                          </a>{" "}
+                          and use the official early-access or contact option
+                          available on the website. CLI access is currently
+                          closed while Nixora strengthens its infrastructure
+                          and develops the broader product.
+                        </>
+                      ) : (
+                        item.answer
+                      )}
+                    </p>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+  </div>
+</section>
+
+<script>
+  const faqTabs = document.querySelectorAll("[data-faq-tab]");
+  const allFaqItems = document.querySelectorAll(".faq-item");
+
+  let activeCategory = "fundamentals";
+  let isSwitching = false;
+  let switchTimeout;
+
+  // Smooth category switching
+  function switchCategory(selectedCategory) {
+    if (selectedCategory === activeCategory || isSwitching) return;
+
+    const currentPanel = document.querySelector(
+      `[data-faq-panel="${activeCategory}"]`
+    );
+
+    const nextPanel = document.querySelector(
+      `[data-faq-panel="${selectedCategory}"]`
+    );
+
+    if (!currentPanel || !nextPanel) return;
+
+    isSwitching = true;
+    clearTimeout(switchTimeout);
+
+    faqTabs.forEach((tab) => {
+      const isActive =
+        tab.getAttribute("data-faq-tab") === selectedCategory;
+
+      tab.classList.toggle("active", isActive);
+      tab.setAttribute("aria-selected", String(isActive));
+      if (isActive) {
+        tab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      }
+    });
+
+    // Close any open question before changing category
+    allFaqItems.forEach((item) => {
+      item.open = false;
+    });
+
+    // Fade out current category
+    currentPanel.classList.remove("entering");
+    currentPanel.classList.add("exiting");
+
+    switchTimeout = window.setTimeout(() => {
+      currentPanel.hidden = true;
+      currentPanel.classList.remove("exiting");
+
+      // Show the next category
+      nextPanel.hidden = false;
+      nextPanel.classList.remove("exiting");
+
+      // Restart entrance animation
+      void nextPanel.offsetWidth;
+
+      nextPanel.classList.add("entering");
+      activeCategory = selectedCategory;
+
+      // Release interaction lock after entrance animation
+      switchTimeout = window.setTimeout(() => {
+        nextPanel.classList.remove("entering");
+        isSwitching = false;
+      }, 550);
+    }, 380);
+  }
+
+  // Category click events
+  faqTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      switchCategory(tab.getAttribute("data-faq-tab"));
+    });
+  });
+
+  // Allow only one FAQ to remain open at a time
+  allFaqItems.forEach((item) => {
+    item.addEventListener("toggle", () => {
+      if (!item.open) return;
+
+      allFaqItems.forEach((otherItem) => {
+        if (otherItem !== item && otherItem.open) {
+          otherItem.open = false;
+        }
+      });
+    });
+  });
+
+  // Scroll reveal observer for FAQ elements
+  function initFaqReveal() {
+    const reveals = document.querySelectorAll(".faq-section [data-reveal]");
+    if (!reveals.length) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      reveals.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.05,
+        rootMargin: "0px 0px 60px 0px",
+      }
+    );
+
+    reveals.forEach((el) => observer.observe(el));
+  }
+
+  initFaqReveal();
+  document.addEventListener("astro:page-load", initFaqReveal);
+</script>
+
+<style>
+  .faq-section {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    overflow: clip;
+    padding: 5rem 0;
+  }
+
+  .faq-container {
+    position: relative;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  /* Heading */
+
+  .faq-heading {
+    width: 100%;
+    max-width: 52rem;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .faq-kicker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    margin-bottom: 1.25rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #cbd5e1;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+    flex-shrink: 0;
+  }
+
+  .faq-heading h2 {
+    margin: 0;
+    color: #f4f4f6;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+  }
+
+  .faq-heading p {
+    width: 100%;
+    max-width: 42rem;
+    margin: 1.1rem auto 0;
+    color: rgb(255 255 255 / 62%);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  /* Category tabs wrapper & pill bar */
+
+  .faq-tabs-wrapper {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 100%;
+    margin: 2.25rem auto 0;
+    padding: 0.5rem 1rem;
+    box-sizing: border-box;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .faq-tabs-wrapper::-webkit-scrollbar {
+    display: none;
+  }
+
+  .faq-tabs {
+    position: relative;
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.25rem;
+    width: max-content;
+    margin-inline: auto;
+    flex-shrink: 0;
+    padding: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    background: #0d0f14;
+    box-sizing: border-box;
+  }
+
+  .faq-tab {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 36px;
+    padding: 0.5rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: #94a3b8;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 500;
+    line-height: 1.25;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  }
+
+  .faq-tab:hover {
+    color: #f4f4f6;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .faq-tab.active {
+    color: #f4f4f6;
+    background: #171a24;
+    border-color: rgba(167, 139, 250, 0.35);
+    font-weight: 500;
+  }
+
+  .faq-tab:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 2px;
+  }
+
+  /* Scroll reveal states */
+  .faq-section [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition:
+      opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  .faq-section [data-reveal].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .faq-tabs-wrapper[data-reveal] {
+    transition-delay: 40ms;
+  }
+
+  .faq-item[data-reveal] {
+    transition-delay: 80ms;
+  }
+
+  /* FAQ accordion */
+
+  .faq-content {
+    position: relative;
+    width: 100%;
+    max-width: 62rem;
+    margin: 1.8rem auto 0;
+  }
+
+  .faq-panel[hidden] {
+    display: none;
+  }
+
+  .faq-panel {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .faq-panel.exiting {
+    animation: faqPanelExit 360ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    pointer-events: none;
+  }
+
+  .faq-panel.entering {
+    animation: faqPanelEnter 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: #0d0f14;
+    overflow: hidden;
+  }
+
+  .faq-item {
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 0;
+    background: transparent;
+    transition: background-color 200ms ease;
+  }
+
+  .faq-item:last-child {
+    border-bottom: none;
+  }
+
+  .faq-item:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .faq-item[open] {
+    background: #11131b;
+  }
+
+  .faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-width: 0;
+    padding: 1.05rem 1.1rem;
+    color: rgb(255 255 255 / 88%);
+    cursor: pointer;
+    list-style: none;
+    transition: color 260ms ease, background-color 260ms ease;
+  }
+
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-question::marker {
+    display: none;
+    content: "";
+  }
+
+  .faq-question:hover {
+    color: #fff;
+  }
+
+  .faq-question h3 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    color: inherit;
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.55;
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+  }
+
+  .faq-chevron {
+    position: relative;
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    color: rgb(255 255 255 / 52%);
+    transition:
+      transform 320ms ease,
+      color 260ms ease;
+  }
+
+  .faq-chevron::before,
+  .faq-chevron::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 7px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    content: "";
+  }
+
+  .faq-chevron::before {
+    transform: translate(-75%, -50%) rotate(45deg);
+  }
+
+  .faq-chevron::after {
+    transform: translate(-25%, -50%) rotate(-45deg);
+  }
+
+  .faq-item[open] .faq-chevron {
+    transform: rotate(180deg);
+    color: rgba(196, 181, 253, 0.96);
+  }
+
+  .faq-item[open] .faq-question {
+    color: #fff;
+    background: rgba(167, 139, 250, 0.015);
+  }
+
+  .faq-answer {
+    width: 100%;
+    min-width: 0;
+    padding: 0 1.1rem 1.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    color: rgb(255 255 255 / 63%);
+    animation: faqAnswerReveal 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .faq-answer p {
+    margin: 0;
+    padding-top: 0.9rem;
+    color: inherit;
+    font-size: 0.92rem;
+    line-height: 1.78;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  .faq-answer a {
+    color: rgba(196, 181, 253, 0.96);
+    text-decoration: underline;
+    text-decoration-color: rgba(196, 181, 253, 0.4);
+    text-underline-offset: 3px;
+    transition:
+      color 0.2s ease,
+      text-decoration-color 0.2s ease;
+  }
+
+  .faq-answer a:hover {
+    color: #d9d2ff;
+    text-decoration-color: currentColor;
+  }
+
+  .faq-question:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: -3px;
+    border-radius: 1rem;
+  }
+
+  /* Animations */
+
+  @keyframes faqPanelExit {
+    from {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    to {
+      opacity: 0;
+      transform: translate3d(0, -8px, 0);
+    }
+  }
+
+  @keyframes faqPanelEnter {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes faqAnswerReveal {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -4px, 0);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  /* Small mobile devices */
+
+  @media (max-width: 359px) {
+    .faq-section {
+      padding: 3.5rem 0;
+    }
+
+    .faq-container {
+      padding: 0 0.75rem;
+    }
+
+    .faq-heading h2 {
+      font-size: 1.85rem;
+    }
+
+    .faq-heading p {
+      margin-top: 1rem;
+      font-size: 0.8125rem;
+      line-height: 1.65;
+    }
+
+    .faq-content {
+      margin-top: 1.5rem;
+    }
+
+    .faq-list {
+      gap: 0.625rem;
+    }
+
+    .faq-item {
+      border-radius: 0.875rem;
+    }
+
+    .faq-question {
+      gap: 0.625rem;
+      padding: 0.875rem;
+    }
+
+    .faq-question h3 {
+      font-size: 0.8125rem;
+      line-height: 1.55;
+    }
+
+    .faq-answer {
+      padding: 0 0.875rem 1rem;
+    }
+
+    .faq-answer p {
+      font-size: 0.8125rem;
+      line-height: 1.7;
+    }
+  }
+
+  /* Mobile */
+
+  @media (min-width: 360px) and (max-width: 639px) {
+    .faq-section {
+      padding: 4rem 0;
+    }
+
+    .faq-container {
+      padding: 0 1rem;
+    }
+
+    .faq-heading h2 {
+      font-size: clamp(2rem, 8vw, 2.4rem);
+    }
+
+    .faq-heading p {
+      max-width: 34rem;
+      margin-top: 1rem;
+      font-size: 0.875rem;
+      line-height: 1.7;
+    }
+
+    .faq-content {
+      margin-top: 1.5rem;
+    }
+
+    .faq-list {
+      gap: 0;
+    }
+
+    .faq-question {
+      gap: 0.75rem;
+      padding: 1rem;
+    }
+
+    .faq-question h3 {
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    .faq-answer {
+      padding: 0 1rem 1.125rem;
+    }
+
+    .faq-answer p {
+      font-size: 0.875rem;
+      line-height: 1.7;
+    }
+  }
+
+  /* Tablet */
+
+  @media (min-width: 640px) {
+    .faq-section {
+      padding: 6rem 0;
+    }
+
+    .faq-container {
+      padding: 0 1.5rem;
+    }
+
+    .faq-heading p {
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .faq-tabs-wrapper {
+      margin-top: 2.75rem;
+    }
+
+    .faq-tab {
+      padding: 0.6rem 1.35rem;
+      font-size: 0.875rem;
+    }
+
+    .faq-content {
+      margin-top: 2.3rem;
+    }
+
+    .faq-list {
+      gap: 0;
+    }
+
+    .faq-question {
+      gap: 1rem;
+      padding: 1.2rem 1.4rem;
+    }
+
+    .faq-question h3 {
+      font-size: 1rem;
+    }
+
+    .faq-answer {
+      padding: 0 1.4rem 1.4rem;
+    }
+
+    .faq-answer p {
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+  }
+
+  /* Tablet & Mobile responsive tabs */
+  @media (max-width: 860px) {
+    .faq-tabs-wrapper {
+      padding: 0;
+      margin-top: 1.75rem;
+      overflow-x: visible;
+      justify-content: center;
+    }
+
+    .faq-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+      gap: 0.25rem;
+      padding: 4px;
+    }
+
+    .faq-tab {
+      min-height: 38px;
+      padding: 0.5rem 0.65rem;
+      font-size: 0.78rem;
+      white-space: normal;
+      text-align: center;
+    }
+  }
+
+  /* Desktop */
+
+  @media (min-width: 1024px) {
+    .faq-section {
+      padding: 7rem 0;
+    }
+
+    .faq-container {
+      padding: 0 3rem;
+    }
+
+    .faq-heading p {
+      font-size: 1.125rem;
+      line-height: 1.8;
+    }
+
+    .faq-question {
+      padding: 1.2rem 1.5rem;
+    }
+
+    .faq-question h3 {
+      font-size: 1.05rem;
+    }
+
+    .faq-answer {
+      padding-right: 1.5rem;
+      padding-left: 1.5rem;
+    }
+  }
+
+  /* Large screens */
+
+  @media (min-width: 1440px) {
+    .faq-container {
+      max-width: 1280px;
+    }
+  }
+
+  /* Reduced motion */
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-section [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+
+    .faq-panel.exiting,
+    .faq-panel.entering,
+    .faq-answer {
+      animation: none;
+    }
+
+    .faq-tab,
+    .faq-question,
+    .faq-chevron,
+    .faq-answer a,
+    .faq-item {
+      transition: none;
+    }
+
+    .faq-tabs {
+      scroll-behavior: auto;
+    }
+  }
+</style>

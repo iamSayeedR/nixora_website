@@ -1,0 +1,1155 @@
+---
+const inputLines = [
+  "└─ scanning project root",
+  "└─ detecting runtime: node@20",
+  "└─ entry point: server.js",
+  "└─ dependencies: 62 packages",
+];
+
+const processLines = [
+  "building container...",
+  "image built in 8.4s",
+  "provisioning compute...",
+  "issuing TLS certificate...",
+  "routing traffic...",
+];
+
+const outputLines = [
+  "Container image pushed",
+  "Compute provisioned (us-east)",
+  "HTTPS certificate issued",
+];
+
+const capabilities = [
+  {
+    title: "Zero-config deploy",
+    description:
+      "Auto-detects runtime, containerizes, and deploys applications without requiring a Dockerfile.",
+    icon: "package",
+  },
+  {
+    title: "HTTPS by default",
+    description:
+      "Automatically provisions and attaches TLS certificates to deployments.",
+    icon: "shield",
+  },
+  {
+    title: "Deployment diagnosis",
+    description:
+      "Identifies deployment failures and explains what went wrong and what needs to be fixed.",
+    icon: "server",
+  },
+];
+---
+
+<section class="deploy-section" id="deploy-intro">
+
+  <div class="deploy-container">
+    <!-- Section intro -->
+    <div class="deploy-intro">
+      <div class="deploy-kicker-pill">
+        <span class="kicker-dot"></span>
+        <span>Developer experience</span>
+      </div>
+
+      <h2>
+        It starts with <span class="deploy-accent">nixora deploy</span>
+      </h2>
+
+      <p>
+        Turn application code into a live deployment with runtime detection,
+        containerization, compute provisioning, and HTTPS all handled through
+        Nixora.
+      </p>
+    </div>
+
+    <!-- Deployment Pipeline Visual (Animated, No Terminal Chrome) -->
+    <div class="pipeline-board" id="pipeline-board">
+      <!-- Left: Detected Project Spec -->
+      <div class="pipeline-pane">
+        <div class="pane-header">
+          <span class="pane-title">Detected project</span>
+          <span class="pane-badge">my-ai-app</span>
+        </div>
+
+        <div class="spec-list">
+          <div class="spec-row is-active" data-spec-row="0">
+            <span class="spec-key">Runtime</span>
+            <code class="spec-val">node@20</code>
+          </div>
+          <div class="spec-row is-active" data-spec-row="1">
+            <span class="spec-key">Entry point</span>
+            <code class="spec-val">server.js</code>
+          </div>
+          <div class="spec-row is-active" data-spec-row="2">
+            <span class="spec-key">Dependencies</span>
+            <code class="spec-val">62 packages</code>
+          </div>
+          <div class="spec-row is-active" data-spec-row="3">
+            <span class="spec-key">Trigger</span>
+            <code class="spec-val">nixora deploy</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Automated Pipeline & Live Endpoint -->
+      <div class="pipeline-pane pipeline-pane-output">
+        <div class="pane-header">
+          <span class="pane-title">Automated pipeline</span>
+          <span class="pane-status is-live" data-pipeline-status>
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-text">Live</span>
+          </span>
+        </div>
+
+        <div class="stage-list">
+          <div class="stage-row is-done" data-stage-row="0">
+            <span class="stage-icon" aria-hidden="true">
+              <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <svg class="icon-spin" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+              </svg>
+              <span class="icon-idle"></span>
+            </span>
+            <span class="stage-name">Container image built &amp; pushed</span>
+            <code class="stage-meta">8.4s</code>
+          </div>
+          <div class="stage-row is-done" data-stage-row="1">
+            <span class="stage-icon" aria-hidden="true">
+              <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <svg class="icon-spin" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+              </svg>
+              <span class="icon-idle"></span>
+            </span>
+            <span class="stage-name">Isolated compute provisioned</span>
+            <code class="stage-meta">us-east-1</code>
+          </div>
+          <div class="stage-row is-done" data-stage-row="2">
+            <span class="stage-icon" aria-hidden="true">
+              <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <svg class="icon-spin" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+              </svg>
+              <span class="icon-idle"></span>
+            </span>
+            <span class="stage-name">HTTPS &amp; TLS certificate issued</span>
+            <code class="stage-meta">Auto</code>
+          </div>
+        </div>
+
+        <div class="endpoint-strip is-live" data-endpoint-strip>
+          <span class="endpoint-label">Live URL</span>
+          <code class="endpoint-url">https://my-app.nixora.co.in</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- Capabilities -->
+    <div class="capabilities">
+      {capabilities.map((item) => (
+        <article class="capability-card">
+          <div class="capability-glow"></div>
+
+          <div class="capability-icon">
+            {item.icon === "package" && (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M16 16h6" />
+                <path d="M19 13v6" />
+                <path d="M21 10V5a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 5v14a2 2 0 0 0 2 2h9" />
+                <path d="m3.3 4.8 8.7 5 8.7-5" />
+                <path d="M12 22V10" />
+              </svg>
+            )}
+
+            {item.icon === "shield" && (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            )}
+
+            {item.icon === "server" && (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="20" height="8" x="2" y="2" rx="2" />
+                <rect width="20" height="8" x="2" y="14" rx="2" />
+                <path d="M6 6h.01" />
+                <path d="M6 18h.01" />
+              </svg>
+            )}
+          </div>
+
+          <div class="capability-content">
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </div>
+
+          <div class="capability-bottom-line"></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  function setupPipelineBoard() {
+    const section = document.querySelector("#deploy-intro");
+    const board = document.querySelector("#pipeline-board");
+    if (!section || !board) return;
+
+    if ((board as any)._pipelineCleanup) {
+      (board as any)._pipelineCleanup();
+    }
+
+    const specRows = Array.from(board.querySelectorAll<HTMLElement>("[data-spec-row]"));
+    const stageRows = Array.from(board.querySelectorAll<HTMLElement>("[data-stage-row]"));
+    const statusBadge = board.querySelector<HTMLElement>("[data-pipeline-status]");
+    const statusText = statusBadge?.querySelector<HTMLElement>(".status-text");
+    const endpointStrip = board.querySelector<HTMLElement>("[data-endpoint-strip]");
+
+    // Scroll reveal for capability cards
+    const revealElements = section.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    let isVisible = false;
+    let animActive = false;
+    let abortController: AbortController | null = null;
+
+    const sleep = (ms: number, signal: AbortSignal) =>
+      new Promise<void>((resolve, reject) => {
+        if (signal.aborted) return reject(new Error("aborted"));
+        const timerId = window.setTimeout(() => {
+          signal.removeEventListener("abort", onAbort);
+          resolve();
+        }, ms);
+        const onAbort = () => {
+          window.clearTimeout(timerId);
+          reject(new Error("aborted"));
+        };
+        signal.addEventListener("abort", onAbort, { once: true });
+      });
+
+    const setStatus = (label: string, mode: "running" | "live") => {
+      if (!statusBadge || !statusText) return;
+      statusText.textContent = label;
+      statusBadge.classList.toggle("is-live", mode === "live");
+      statusBadge.classList.toggle("is-running", mode === "running");
+    };
+
+    const setStage = (idx: number, state: "pending" | "running" | "done") => {
+      const row = stageRows[idx];
+      if (!row) return;
+      row.classList.remove("is-pending", "is-running", "is-done");
+      row.classList.add(`is-${state}`);
+    };
+
+    const resetBoard = () => {
+      specRows.forEach((r) => r.classList.remove("is-active"));
+      stageRows.forEach((_, idx) => setStage(idx, "pending"));
+      endpointStrip?.classList.remove("is-live");
+      setStatus("Scanning", "running");
+    };
+
+    const playSequence = async (signal: AbortSignal) => {
+      const stageLabels = ["Building", "Provisioning", "Issuing TLS"];
+      const stageDurations = [1100, 900, 800];
+
+      while (!signal.aborted) {
+        resetBoard();
+        await sleep(350, signal);
+
+        // 1. Scan project specs
+        for (let i = 0; i < specRows.length; i++) {
+          specRows[i].classList.add("is-active");
+          await sleep(240, signal);
+        }
+
+        // 2. Run pipeline stages sequentially
+        for (let i = 0; i < stageRows.length; i++) {
+          setStatus(stageLabels[i], "running");
+          setStage(i, "running");
+          await sleep(stageDurations[i], signal);
+          setStage(i, "done");
+          await sleep(180, signal);
+        }
+
+        // 3. Live state
+        setStatus("Live", "live");
+        endpointStrip?.classList.add("is-live");
+
+        // Hold completed state so user can read
+        await sleep(4000, signal);
+      }
+    };
+
+    const start = () => {
+      if (animActive || !isVisible) return;
+      animActive = true;
+      abortController = new AbortController();
+      playSequence(abortController.signal)
+        .catch(() => {})
+        .finally(() => {
+          animActive = false;
+        });
+    };
+
+    const stop = () => {
+      if (abortController) {
+        abortController.abort();
+        abortController = null;
+      }
+      animActive = false;
+    };
+
+    const rect = board.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 100 && rect.bottom > -100) {
+      isVisible = true;
+      start();
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) start();
+        else stop();
+      },
+      { threshold: 0.1, rootMargin: "80px 0px 80px 0px" }
+    );
+    observer.observe(board);
+
+    (board as any)._pipelineCleanup = () => {
+      stop();
+      observer.disconnect();
+      revealObserver.disconnect();
+    };
+  }
+
+  setupPipelineBoard();
+  document.addEventListener("astro:page-load", setupPipelineBoard);
+</script>
+
+<style>
+  .deploy-section {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding: 5rem 1.25rem;
+    box-sizing: border-box;
+  }
+
+  .deploy-container {
+    position: relative;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .deploy-intro {
+    max-width: 48rem;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+  }
+
+  .deploy-kicker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    margin-bottom: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #cbd5e1;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+    flex-shrink: 0;
+  }
+
+  .deploy-intro h2 {
+    margin: 0;
+    color: #f4f4f6;
+    font-size: 1.875rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+  }
+
+  .deploy-accent {
+    font-family: "Fira Code", monospace;
+    font-size: 0.92em;
+    color: #c4b5fd;
+    white-space: nowrap;
+  }
+
+  .terminal-title {
+    font-family: "Fira Code", monospace;
+    font-size: 0.75rem;
+    color: #64748b;
+  }
+
+  .deploy-intro p {
+    max-width: 42rem;
+    margin: 1.25rem auto 0;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  /* ── Pipeline Board (replaces terminal) ── */
+  .pipeline-board {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .pipeline-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    background: #0d0f14;
+    text-align: left;
+    min-width: 0;
+  }
+
+  .pipeline-pane-output {
+    border-color: rgba(167, 139, 250, 0.22);
+    background: #101219;
+  }
+
+  .pane-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .pane-title {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #94a3b8;
+  }
+
+  .pane-badge {
+    font-family: "Fira Code", monospace;
+    font-size: 0.75rem;
+    color: #cbd5e1;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .pane-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: "Fira Code", monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #c4b5fd;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(167, 139, 250, 0.08);
+    border: 1px solid rgba(167, 139, 250, 0.22);
+    transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease;
+  }
+
+  .pane-status.is-live {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.08);
+    border-color: rgba(74, 222, 128, 0.2);
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+    transition: background-color 200ms ease;
+  }
+
+  .pane-status.is-live .status-dot {
+    background: #4ade80;
+  }
+
+  .spec-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .spec-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 8px;
+    background: #10131b;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    opacity: 0.45;
+    transition: opacity 250ms ease, border-color 250ms ease, background-color 250ms ease;
+  }
+
+  .spec-row.is-active {
+    opacity: 1;
+    background: #12151d;
+    border-color: rgba(167, 139, 250, 0.2);
+  }
+
+  .spec-key {
+    font-size: 0.8125rem;
+    color: #94a3b8;
+  }
+
+  .spec-val {
+    font-family: "Fira Code", monospace;
+    font-size: 0.8125rem;
+    color: #e2e8f0;
+    background: none;
+    padding: 0;
+    border: none;
+  }
+
+  .stage-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    flex: 1;
+  }
+
+  .stage-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.85rem;
+    border-radius: 8px;
+    background: #12151f;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: border-color 220ms ease, background-color 220ms ease, opacity 220ms ease;
+  }
+
+  .stage-row.is-pending {
+    opacity: 0.45;
+  }
+
+  .stage-row.is-running {
+    opacity: 1;
+    background: #161926;
+    border-color: rgba(167, 139, 250, 0.32);
+  }
+
+  .stage-row.is-done {
+    opacity: 1;
+    background: #141722;
+    border-color: rgba(74, 222, 128, 0.16);
+  }
+
+  .stage-icon {
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .stage-icon .icon-check,
+  .stage-icon .icon-spin,
+  .stage-icon .icon-idle {
+    display: none;
+  }
+
+  .stage-row.is-pending .icon-idle {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #475569;
+  }
+
+  .stage-row.is-running .icon-spin {
+    display: block;
+    color: #a78bfa;
+    animation: pipeline-spin 0.9s linear infinite;
+  }
+
+  .stage-row.is-done .icon-check {
+    display: block;
+    color: #4ade80;
+  }
+
+  @keyframes pipeline-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stage-row.is-running .icon-spin {
+      animation: none;
+    }
+  }
+
+  .stage-name {
+    flex: 1;
+    font-size: 0.875rem;
+    color: #e2e8f0;
+    min-width: 0;
+  }
+
+  .stage-meta {
+    font-family: "Fira Code", monospace;
+    font-size: 0.75rem;
+    color: #94a3b8;
+    background: none;
+    padding: 0;
+    border: none;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+
+  .stage-row.is-done .stage-meta {
+    opacity: 1;
+  }
+
+  .endpoint-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 0.75rem 0.9rem;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    opacity: 0.45;
+    transition: opacity 250ms ease, background-color 250ms ease, border-color 250ms ease;
+  }
+
+  .endpoint-strip.is-live {
+    opacity: 1;
+    background: rgba(167, 139, 250, 0.06);
+    border-color: rgba(167, 139, 250, 0.25);
+  }
+
+  .endpoint-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #94a3b8;
+  }
+
+  .endpoint-url {
+    font-family: "Fira Code", monospace;
+    font-size: 0.8125rem;
+    color: #c4b5fd;
+    background: none;
+    padding: 0;
+    border: none;
+    word-break: break-all;
+  }
+
+  @media (max-width: 820px) {
+    .pipeline-board {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .terminal {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 1rem;
+    background: rgba(12, 12, 14, 0.94);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+  }
+
+  .terminal-header {
+    display: flex;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .terminal-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+  }
+
+  .dot.red {
+    background: #ff5f57;
+  }
+
+  .dot.yellow {
+    background: #ffbd44;
+  }
+
+  .dot.green {
+    background: #28c840;
+  }
+
+  .terminal-label {
+    color: rgba(255, 255, 255, 0.45);
+    font-family: monospace;
+    font-size: 0.75rem;
+  }
+
+  .terminal-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .terminal-column {
+    min-width: 0;
+    padding: 1.25rem;
+  }
+
+  .terminal-input {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .terminal-heading {
+    margin: 0 0 1.25rem;
+    color: rgba(255, 255, 255, 0.45);
+    font-family: monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .terminal-content {
+    color: rgba(255, 255, 255, 0.75);
+    font-family: monospace;
+    font-size: 0.6875rem;
+    line-height: 1.5rem;
+  }
+
+  .terminal-content p {
+    margin: 0;
+  }
+
+  .terminal-primary {
+    color: var(--primary, #a78bfa);
+  }
+
+  .terminal-muted {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .terminal-step {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 240ms ease-out,
+      transform 240ms ease-out;
+  }
+
+  .terminal-step.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .terminal-command {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  .terminal-command .terminal-primary {
+    flex-shrink: 0;
+  }
+
+  .terminal-input-lines {
+    margin-top: 1rem;
+    color: rgba(255, 255, 255, 0.56);
+  }
+
+  .terminal-input-lines p {
+    overflow-wrap: anywhere;
+  }
+
+  .terminal-process {
+    margin-top: 1.25rem;
+    color: rgba(255, 255, 255, 0.68);
+  }
+
+  .terminal-progress-wrapper {
+    width: 100%;
+    max-width: 24rem;
+    margin: 0.75rem 0;
+  }
+
+  .terminal-progress-track {
+    width: 100%;
+    height: 0.25rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .terminal-progress {
+    width: 100%;
+    height: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+    border-radius: 999px;
+    background: var(--primary, #a78bfa);
+    transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .terminal-progress.is-filled {
+    transform: scaleX(1);
+  }
+
+  .terminal-progress:not(.is-filled) {
+    transition-duration: 0.35s;
+  }
+
+  .terminal-process-lines {
+    margin-top: 0.5rem;
+  }
+
+  .terminal-output-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .terminal-output-lines p {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  .terminal-output-text {
+    color: rgba(255, 255, 255, 0.76);
+  }
+
+  .terminal-live-url {
+    margin-top: 1.5rem;
+  }
+
+  .terminal-url {
+    margin-top: 0.25rem !important;
+    overflow-wrap: anywhere;
+    color: var(--primary, #a78bfa);
+  }
+
+  .terminal-deployed-time {
+    margin-top: 1.25rem !important;
+  }
+
+  .terminal-lifecycle {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: 1.25rem !important;
+    color: rgba(255, 255, 255, 0.8);
+    overflow-wrap: anywhere;
+  }
+
+  .terminal-lifecycle .terminal-primary {
+    flex-shrink: 0;
+  }
+
+  .terminal-footer {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.4);
+    font-family: monospace;
+    font-size: 0.625rem;
+  }
+
+  .terminal-footer-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .capabilities {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .capability-card {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    background: rgba(13, 13, 15, 0.82);
+    transition:
+      border-color 260ms ease,
+      background-color 260ms ease;
+  }
+
+  .capability-glow {
+    display: none;
+  }
+
+  .capability-icon {
+    position: relative;
+    display: flex;
+    width: 2.5rem;
+    height: 2.5rem;
+     flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.02);
+    color: rgba(255, 255, 255, 0.82);
+    transition: border-color 220ms ease;
+  }
+
+  .capability-icon svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    display: block;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .capability-content {
+    position: relative;
+  }
+
+  .capability-content h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  .capability-content p {
+    margin: 0.7rem 0 0;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.875rem;
+    line-height: 1.6rem;
+  }
+
+  .capability-bottom-line {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+    opacity: 0;
+  }
+
+  @media (min-width: 640px) {
+    .deploy-section {
+      padding: 5rem 2rem;
+    }
+
+    .deploy-intro {
+      margin-bottom: 3.5rem;
+    }
+
+    .deploy-intro h2 {
+      font-size: 2.25rem;
+    }
+
+    .deploy-intro p {
+      font-size: 1.125rem;
+      line-height: 2rem;
+    }
+
+    .terminal-column {
+      padding: 1.75rem;
+    }
+
+    .terminal-content {
+      font-size: 0.75rem;
+    }
+
+    .terminal-footer {
+      padding-right: 1.75rem;
+      padding-left: 1.75rem;
+    }
+
+    .capabilities {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+
+    .capability-card {
+      padding: 1.75rem;
+    }
+
+    .capability-content h3 {
+      font-size: 1.125rem;
+      min-height: 2.75rem;
+      line-height: 1.35;
+    }
+
+    .capability-content p {
+      font-size: 0.9375rem;
+      line-height: 1.75rem;
+    }
+
+    .capability-bottom-line {
+      right: 1.75rem;
+      left: 1.75rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .deploy-section {
+      padding: 6rem 2rem;
+    }
+
+    .deploy-intro {
+      margin-bottom: 4rem;
+    }
+
+    .deploy-intro h2 {
+      font-size: 3rem;
+    }
+
+    .terminal-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .terminal-input {
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 0;
+    }
+  }
+
+  :global(.tw-caret) {
+    display: inline-block;
+    color: #a78bfa;
+    font-weight: 700;
+    margin-left: 3px;
+    vertical-align: baseline;
+    animation: caretBlink 1s infinite steps(1);
+  }
+
+  @keyframes caretBlink {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes progressFillAnim {
+    from {
+      width: 0%;
+    }
+    to {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.tw-caret) {
+      display: none !important;
+    }
+
+    .terminal-step,
+    .capability-card,
+    .capability-icon,
+    .capability-glow,
+    .capability-bottom-line,
+    .terminal-progress {
+      transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
+    }
+  }
+</style>

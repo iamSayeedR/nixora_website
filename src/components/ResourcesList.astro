@@ -1,0 +1,969 @@
+---
+const featuredResource = {
+  type: "article",
+  category: "AI Infrastructure",
+  date: "November 2026",
+  readTime: "7 min read",
+  title: "AI Agent Deploy Access: How to Keep Control (2026)",
+  description:
+    "Learn how to control AI agent deployment access with scoped permissions, approval gates, environment separation, and audit trails.",
+  href: "/resources/ai-agent-deploy-access",
+  highlights: [
+    "Scoped IAM tokens for autonomous agents",
+    "Pre-deployment human approval checkpoints",
+    "Zero-shared runtime environment boundaries"
+  ],
+  terminalTitle: "Policy engine",
+  terminalLines: [
+    { text: "$ nixora agent:policy --scope=staging", type: "cmd" },
+    { text: "● Verifying agent token: tok_agt_8f29...", type: "status" },
+    { text: "✓ Permissions: Scoped to isolated sandbox", type: "success" },
+    { text: "✓ Ingress TLS: Auto-issued", type: "success" },
+    { text: "→ Status: Running with audit trail logging", type: "info" }
+  ]
+};
+
+const gridResources = [
+  {
+    category: "Deployment",
+    date: "November 2026",
+    readTime: "10 min read",
+    title: "Where to Deploy AI-Built Apps: An Honest Comparison",
+    description:
+      "Compare Render, Railway, Fly.io, Vercel, and Nixora to find the right deployment platform for your AI-built app.",
+    href: "/resources/where-to-deploy-ai-built-apps",
+    snippetLabel: "PLATFORM BENCHMARK",
+    snippet: "$ nixora compare --target=runtime\n→ Nixora: Zero Dockerfile, <15s deploy\n→ Traditional: Manual Docker & networking"
+  },
+  {
+    category: "AI Infrastructure",
+    date: "October 2026",
+    readTime: "8 min read",
+    title: "AI Agent Control Plane: Ultimate Guide for 2026",
+    description:
+      "Learn how an AI agent control plane helps teams govern AI-generated code, manage deployments, enforce policies, and maintain control as agents become more autonomous.",
+    href: "/resources/ai-agent-control-plane",
+    snippetLabel: "CONTROL PLANE ARCHITECTURE",
+    snippet: "Architecture: Gateway -> Policy Gate -> Runtime\n● Active Agents: 4 worker pods\n● Policy: Zero-downtime rolling deploys"
+  },
+  {
+    category: "AI Infrastructure",
+    date: "October 2026",
+    readTime: "8 min read",
+    title: "MCP Servers: The Field-Tested Guide for 2026",
+    description:
+      "Understand how MCP servers connect AI models to tools and systems, and how to build, secure, deploy, and govern them in production.",
+    href: "/resources/mcp-servers-guide",
+    snippetLabel: "MODEL CONTEXT PROTOCOL",
+    snippet: "POST /mcp/v1/tools/call\n{\n  \"tool\": \"container_remediation\",\n  \"params\": { \"port\": 3001 }\n}"
+  },
+  {
+    category: "Deployment",
+    date: "September 2026",
+    readTime: "5 min read",
+    title: "How to Deploy Gemini CLI, Codex & Open-Source AI Agent Apps to Production",
+    description:
+      "Complete guide for containerizing and deploying applications built with Gemini CLI, Codex, Devstral, and open-source AI coding agents using Nixora.",
+    href: "/resources/deploy-gemini-codex-open-source-ai-apps/",
+    snippetLabel: "AGENT RUNTIME ENGINE",
+    snippet: "$ nixora deploy --from=gemini-cli\n✓ Detected: Python FastAPI + SQLite\n✓ Containerized & live in 11.8s"
+  },
+  {
+    category: "Architecture Guide",
+    date: "September 2026",
+    readTime: "6 min read",
+    title: "Model Context Protocol (MCP) for Cloud Infrastructure & AI Agent Deployment",
+    description:
+      "An architectural deep dive into how Model Context Protocol (MCP) servers allow AI coding agents to interact directly with cloud control planes, manage lifecycles, and enforce granular permissions.",
+    href: "/resources/mcp-server-cloud-infrastructure-guide/",
+    snippetLabel: "MCP CLOUD PROTOCOL",
+    snippet: "Agent Workflow: Cursor/Claude -> MCP Host -> Nixora\n● Security: Least-privilege API boundary\n● Live RPC: Socket stream connected"
+  },
+  {
+    category: "Deployment",
+    date: "September 2026",
+    readTime: "5 min read",
+    title: "How to Deploy a Cursor or Claude Code-Generated App to Production",
+    description:
+      "A practical guide to taking an app built by an AI coding agent (Cursor, Claude Code, or Codex) from your local machine to a live, running production deployment.",
+    href: "/resources/deploy-cursor-claude-code-app-to-production",
+    snippetLabel: "CURSOR / CLAUDE PIPELINE",
+    snippet: "~/my-cursor-app $ nixora deploy\n→ Packaging 142 generated source files\n→ Automated TLS issued: https://app.nixora.co.in"
+  },
+  {
+    category: "Developer Infrastructure",
+    date: "September 2026",
+    readTime: "5 min read",
+    title: "Why Your AI Coding Agent's Output Won't Run in Production",
+    description:
+      "Cursor, Claude Code, and Codex generate working applications: but 'working' and 'production-ready' aren't the same thing. Here's the specific gap and how to close it.",
+    href: "/resources/why-ai-agent-output-wont-run-in-production",
+    snippetLabel: "PRODUCTION GAP ANALYSIS",
+    snippet: "[FATAL] Error: listen EADDRINUSE 0.0.0.0:3000\n→ Diagnosis: Missing container env vars\n→ Remediation: Nixora zero-config fix applied"
+  },
+  {
+    category: "Deployment",
+    date: "August 2026",
+    readTime: "4 min read",
+    title: "Zero-Config CLI Deployment for AI-Generated Applications",
+    description:
+      "Learn how Nixora automates application containerization, TLS certificate issuance, and persistent hosting straight from your terminal.",
+    href: "/resources/cli-deployment-guide",
+    snippetLabel: "ZERO-CONFIG CLI",
+    snippet: "$ curl -sSL https://nixora.co.in/install.sh | bash\n$ nixora login\n$ nixora deploy\n✓ Deployed in 12.3s"
+  },
+  {
+    category: "Developer Infrastructure",
+    date: "August 2026",
+    readTime: "5 min read",
+    title: "Why Traditional Cloud Infrastructure Fails AI-Generated Code",
+    description:
+      "An architectural analysis of why high-velocity AI code generation breaks manual cloud operations and how control planes automate the lifecycle.",
+    href: "/resources/why-traditional-infra-fails-ai-code",
+    snippetLabel: "INFRASTRUCTURE PARADIGM",
+    snippet: "Velocity: 100x Code Gen vs 1x Manual Ops\n● Traditional: 20-45 mins manual Docker\n● Nixora: Single CLI control plane"
+  }
+];
+
+const topicFilters = [
+  { label: "All Guides", count: 10, value: "All" },
+  { label: "AI Infrastructure", count: 3, value: "AI Infrastructure" },
+  { label: "Deployment", count: 4, value: "Deployment" },
+  { label: "Architecture Guide", count: 1, value: "Architecture Guide" },
+  { label: "Developer Infrastructure", count: 2, value: "Developer Infrastructure" }
+];
+---
+
+<section id="resources-directory" class="resources-section">
+
+  <!-- Search & Filter Toolbar -->
+  <div class="resources-toolbar">
+    <div class="search-box">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m16 16 4 4" stroke-linecap="round"/>
+      </svg>
+      <input
+        type="search"
+        id="resources-search-input"
+        placeholder="Filter by title, topic, or keyword..."
+        aria-label="Search resources"
+        class="search-input"
+      />
+    </div>
+
+    <div class="filter-pills-row" id="topic-filters" role="tablist" aria-label="Topic categories">
+      {topicFilters.map((filter, idx) => (
+        <button
+          type="button"
+          data-filter-value={filter.value}
+          class:list={["filter-pill", idx === 0 ? "filter-pill-active" : ""]}
+          role="tab"
+          aria-selected={idx === 0 ? "true" : "false"}
+        >
+          <span>{filter.label}</span>
+          <span class="pill-count">{filter.count}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <!-- Live Results Counter -->
+  <div class="results-meta-bar">
+    <span id="results-count" class="results-count-text">Showing 10 of 10 guides</span>
+    <button type="button" id="reset-filter-btn" class="reset-filter-btn" style="display: none;">
+      Reset filters
+    </button>
+  </div>
+
+  <!-- Featured Lead Resource (Article 1) -->
+  <div id="featured-resource-container" class="featured-resource-wrapper" data-resource-item data-category={featuredResource.category} data-search={`${featuredResource.title} ${featuredResource.description} ${featuredResource.category}`.toLowerCase()}>
+    <article class="featured-card">
+      <div class="featured-left">
+        <div class="featured-meta-row">
+          <span class="featured-badge">Featured architectural guide</span>
+          <span class="meta-separator">·</span>
+          <span class="meta-date">{featuredResource.date}</span>
+          <span class="meta-separator">·</span>
+          <span class="meta-read">{featuredResource.readTime}</span>
+        </div>
+
+        <h2 class="featured-title">
+          <a href={featuredResource.href} class="featured-title-link">
+            {featuredResource.title}
+          </a>
+        </h2>
+
+        <p class="featured-desc">
+          {featuredResource.description}
+        </p>
+
+        <div class="featured-highlights" aria-label="Key architecture points">
+          {featuredResource.highlights.map((point) => (
+            <div class="highlight-item">
+              <span class="highlight-check">✓</span>
+              <span>{point}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="featured-action-row">
+          <a href={featuredResource.href} class="btn-read-featured">
+            <span>Read full architectural guide</span>
+            <span class="arrow-icon">→</span>
+          </a>
+          <span class="author-note">By Sayeed Rizwan</span>
+        </div>
+      </div>
+
+      <div class="featured-right" aria-hidden="true">
+        <div class="terminal-card">
+          <div class="terminal-bar">
+            <span class="terminal-label">{featuredResource.terminalTitle}</span>
+            <span class="terminal-label">CLI</span>
+          </div>
+          <div class="terminal-body">
+            {featuredResource.terminalLines.map((line) => (
+              <div class={`term-line term-${line.type}`}>
+                {line.text}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- 3x3 Grid for Remaining 9 Guides -->
+  <div id="resources-grid" class="resources-grid">
+    {gridResources.map((item) => (
+      <article
+        class="resource-card"
+        data-resource-item
+        data-category={item.category}
+        data-search={`${item.title} ${item.description} ${item.category}`.toLowerCase()}
+      >
+        <div class="card-top-bar">
+          <span class="category-pill">{item.category}</span>
+          <span class="card-meta-text">{item.readTime}</span>
+        </div>
+
+        <!-- Terminal / Architecture Preview Moment -->
+        <div class="snippet-box" aria-hidden="true">
+          <div class="snippet-header">
+            <span class="snippet-dot"></span>
+            <span class="snippet-label">{item.snippetLabel}</span>
+          </div>
+          <pre class="snippet-code"><code>{item.snippet}</code></pre>
+        </div>
+
+        <div class="card-body">
+          <h3 class="card-title">
+            <a href={item.href} class="card-title-link">
+              {item.title}
+            </a>
+          </h3>
+
+          <p class="card-desc">
+            {item.description}
+          </p>
+        </div>
+
+        <div class="card-footer">
+          <span class="card-date">{item.date}</span>
+          <a href={item.href} class="card-read-link">
+            <span>Read guide</span>
+            <span class="card-arrow">→</span>
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <!-- Empty Search State -->
+  <div id="no-results-box" class="no-results-box" style="display: none;">
+    <div class="no-results-icon">∅</div>
+    <h3 class="no-results-title">No matching guides found</h3>
+    <p class="no-results-desc">Try searching for a different keyword or reset the topic filter.</p>
+    <button type="button" id="clear-search-btn" class="btn-clear-search">Clear search & filters</button>
+  </div>
+
+</section>
+
+<style>
+  .resources-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+    width: 100%;
+  }
+
+  /* Toolbar */
+  .resources-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    background: #0e1015;
+    box-sizing: border-box;
+  }
+
+  .search-box {
+    position: relative;
+    width: 100%;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: #71717a;
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 1rem 0 2.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    background: #08090c;
+    color: #ffffff;
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+
+  .search-input:focus {
+    border-color: rgba(167, 139, 250, 0.5);
+    background: #0b0c10;
+  }
+
+  .search-input::placeholder {
+    color: #52525b;
+  }
+
+  .filter-pills-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #a1a1aa;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+  }
+
+  .filter-pill:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .filter-pill-active {
+    border-color: rgba(167, 139, 250, 0.4);
+    background: rgba(167, 139, 250, 0.12);
+    color: #c4b5fd;
+    font-weight: 600;
+  }
+
+  .pill-count {
+    font-family: "Fira Code", monospace;
+    font-size: 0.6875rem;
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #71717a;
+  }
+
+  .filter-pill-active .pill-count {
+    background: rgba(167, 139, 250, 0.2);
+    color: #c4b5fd;
+  }
+
+  /* Results Meta Bar */
+  .results-meta-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8125rem;
+    color: #71717a;
+    padding: 0 0.5rem;
+  }
+
+  .reset-filter-btn {
+    background: transparent;
+    border: none;
+    color: #a78bfa;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+  }
+
+  /* Featured Card */
+  .featured-resource-wrapper {
+    width: 100%;
+  }
+
+  .featured-card {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    padding: 2.75rem 2.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    background: #101217;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+  }
+
+  .featured-card:hover {
+    border-color: rgba(167, 139, 250, 0.3);
+  }
+
+  .featured-left {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .featured-meta-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: #71717a;
+  }
+
+  .featured-badge {
+    font-family: "Fira Code", monospace;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.1);
+    border: 1px solid rgba(74, 222, 128, 0.2);
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.03em;
+  }
+
+  .meta-separator {
+    color: rgba(255, 255, 255, 0.15);
+  }
+
+  .featured-title {
+    margin: 0;
+    font-size: clamp(1.45rem, 2.8vw, 2rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+  }
+
+  .featured-title-link {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .featured-title-link:hover {
+    color: #c4b5fd;
+  }
+
+  .featured-desc {
+    margin: 0;
+    color: #8e9099;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .featured-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .highlight-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: #a1a1aa;
+    line-height: 1.5;
+  }
+
+  .highlight-check {
+    color: #4ade80;
+    font-size: 0.75rem;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+
+  .featured-action-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .btn-read-featured {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    border-radius: 8px;
+    background: #171822;
+    color: #f4f4f6;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  }
+
+  .btn-read-featured:hover {
+    border-color: rgba(167, 139, 250, 0.6);
+    background: #1f2130;
+    transform: translateY(-1px);
+  }
+
+  .arrow-icon {
+    font-size: 0.875rem;
+    transition: transform 0.2s ease;
+  }
+
+  .btn-read-featured:hover .arrow-icon {
+    transform: translateX(3px);
+  }
+
+  .author-note {
+    font-size: 0.78rem;
+    color: #71717a;
+  }
+
+  /* Featured Right: Terminal */
+  .terminal-card {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    background: #08090c;
+    overflow: hidden;
+  }
+
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 0.95rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: #0d0e13;
+  }
+
+  .terminal-dots {
+    display: flex;
+    gap: 4px;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  .dot.red { background: rgba(239, 68, 68, 0.5); }
+  .dot.yellow { background: rgba(234, 179, 8, 0.5); }
+  .dot.green { background: rgba(34, 197, 94, 0.5); }
+
+  .terminal-label {
+    font-family: "Fira Code", monospace;
+    font-size: 0.6875rem;
+    color: #71717a;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .terminal-body {
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-family: "Fira Code", monospace;
+    font-size: 0.78rem;
+    line-height: 1.55;
+  }
+
+  .term-cmd { color: #c4b5fd; font-weight: 500; }
+  .term-status { color: #71717a; }
+  .term-success { color: #4ade80; }
+  .term-info { color: #93c5fd; }
+
+  /* 3x3 Resources Grid */
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .resource-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: #101217;
+    box-sizing: border-box;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    gap: 1rem;
+  }
+
+  .resource-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .card-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .category-pill {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #c4b5fd;
+    background: rgba(167, 139, 250, 0.08);
+    border: 1px solid rgba(167, 139, 250, 0.18);
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.01em;
+  }
+
+  .card-meta-text {
+    font-family: "Fira Code", monospace;
+    font-size: 0.6875rem;
+    color: #71717a;
+  }
+
+  /* Snippet Visual Moment */
+  .snippet-box {
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    background: #08090c;
+    padding: 0.75rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .snippet-header {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .snippet-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #a78bfa;
+  }
+
+  .snippet-label {
+    font-family: "Fira Code", monospace;
+    font-size: 0.625rem;
+    color: #71717a;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .snippet-code {
+    margin: 0;
+    font-family: "Fira Code", monospace;
+    font-size: 0.6875rem;
+    line-height: 1.45;
+    color: #a1a1aa;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex-grow: 1;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+  }
+
+  .card-title-link {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .card-title-link:hover {
+    color: #c4b5fd;
+  }
+
+  .card-desc {
+    margin: 0;
+    color: #8e9099;
+    font-size: 0.84rem;
+    line-height: 1.65;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    margin-top: auto;
+  }
+
+  .card-date {
+    font-size: 0.75rem;
+    color: #71717a;
+  }
+
+  .card-read-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #a78bfa;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .card-read-link:hover {
+    color: #c4b5fd;
+  }
+
+  .card-arrow {
+    transition: transform 0.2s ease;
+  }
+
+  .card-read-link:hover .card-arrow {
+    transform: translateX(2px);
+  }
+
+  /* Empty State */
+  .no-results-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    background: #0d0f14;
+    gap: 0.85rem;
+  }
+
+  .no-results-icon {
+    font-size: 2rem;
+    color: #71717a;
+  }
+
+  .no-results-title {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .no-results-desc {
+    margin: 0;
+    color: #71717a;
+    font-size: 0.875rem;
+  }
+
+  .btn-clear-search {
+    margin-top: 0.5rem;
+    padding: 0.55rem 1.15rem;
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    border-radius: 6px;
+    background: rgba(167, 139, 250, 0.1);
+    color: #c4b5fd;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .btn-clear-search:hover {
+    background: rgba(167, 139, 250, 0.18);
+  }
+
+  /* Responsive Rules */
+  @media (max-width: 1024px) {
+    .featured-card {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding: 2rem;
+    }
+
+    .resources-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .resources-toolbar {
+      padding: 1.15rem;
+      gap: 1rem;
+    }
+
+    .featured-card {
+      padding: 1.5rem 1.25rem;
+    }
+
+    .featured-action-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .btn-read-featured {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .resources-grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .resource-card {
+      padding: 1.25rem;
+    }
+  }
+</style>
+
+<script>
+  function initResourcesDirectory() {
+    const searchInput = document.getElementById("resources-search-input") as HTMLInputElement | null;
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>("[data-filter-value]");
+    const resourceItems = document.querySelectorAll<HTMLElement>("[data-resource-item]");
+    const resultsCount = document.getElementById("results-count");
+    const resetBtn = document.getElementById("reset-filter-btn");
+    const noResultsBox = document.getElementById("no-results-box");
+    const clearSearchBtn = document.getElementById("clear-search-btn");
+
+    if (!resourceItems.length) return;
+
+    let currentFilter = "All";
+    let currentQuery = "";
+
+    function filterResources() {
+      let visible = 0;
+
+      resourceItems.forEach((item) => {
+        const itemCategory = item.dataset.category ?? "";
+        const itemSearch = item.dataset.search ?? "";
+
+        const matchesCategory = currentFilter === "All" || itemCategory === currentFilter;
+        const matchesQuery = !currentQuery || itemSearch.includes(currentQuery);
+
+        const isVisible = matchesCategory && matchesQuery;
+        item.style.display = isVisible ? "" : "none";
+
+        if (isVisible) visible++;
+      });
+
+      if (resultsCount) {
+        resultsCount.textContent = `Showing ${visible} of ${resourceItems.length} guides`;
+      }
+
+      if (resetBtn) {
+        resetBtn.style.display = currentFilter !== "All" || currentQuery ? "inline-block" : "none";
+      }
+
+      if (noResultsBox) {
+        noResultsBox.style.display = visible === 0 ? "flex" : "none";
+      }
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove("filter-pill-active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("filter-pill-active");
+        btn.setAttribute("aria-selected", "true");
+
+        currentFilter = btn.dataset.filterValue ?? "All";
+        filterResources();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        currentQuery = searchInput.value.trim().toLowerCase();
+        filterResources();
+      });
+    }
+
+    function resetAll() {
+      currentFilter = "All";
+      currentQuery = "";
+      if (searchInput) searchInput.value = "";
+
+      filterButtons.forEach((b, idx) => {
+        if (idx === 0) {
+          b.classList.add("filter-pill-active");
+          b.setAttribute("aria-selected", "true");
+        } else {
+          b.classList.remove("filter-pill-active");
+          b.setAttribute("aria-selected", "false");
+        }
+      });
+
+      filterResources();
+    }
+
+    resetBtn?.addEventListener("click", resetAll);
+    clearSearchBtn?.addEventListener("click", resetAll);
+  }
+
+  initResourcesDirectory();
+  document.addEventListener("astro:page-load", initResourcesDirectory);
+</script>

@@ -1,0 +1,322 @@
+---
+import InnerLayout from '../layouts/InnerLayout.astro';
+import Founder from '../components/Founder.astro';
+import AboutLongTermVision from "../components/AboutLongTermVision.astro";
+import AboutTargetCustomers from "../components/AboutTargetCustomers.astro";
+import FinalCTA from "../components/FinalCTA.astro";
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sayeed Rizwan",
+  "jobTitle": "Founder",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Nixora",
+    "url": "https://nixora.co.in"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/sayeedrizwan/"
+  ],
+  "description": "Solo technical founder building Nixora. Background spans backend engineering (Java, Spring Boot, Kafka, Docker, Kubernetes) and product management."
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://nixora.co.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "About",
+      "item": "https://nixora.co.in/about/"
+    }
+  ]
+};
+
+const milestones = [
+  {
+    date: "JULY 2026",
+    title: "Founded & Core Engine Built",
+    description:
+      "Nixora founded by Sayeed Rizwan. Initial core engine built for automated containerization, SSL generation, and compute allocation."
+  },
+  {
+    date: "AUGUST 2026",
+    title: "Public CLI Launched",
+    description:
+      "Nixora CLI released for testing, reaching 65 developer installs, 47 real application deployments, and 150+ waitlist signups."
+  }
+];
+---
+
+<InnerLayout
+  title="About Nixora | Control Plane for AI Software and AI Agents"
+  description="About Nixora: company story, market vision, and founder bio for Sayeed Rizwan. Building the control plane where AI-generated software and AI agents operate."
+  jsonLd={[personSchema, breadcrumbSchema]}
+>
+  <div class="about-page">
+
+    <!-- About Hero -->
+    <section class="about-hero">
+      <div class="about-hero-inner">
+        <div class="eyebrow-pill">
+          <span class="kicker-dot"></span>
+          <span>About Nixora</span>
+        </div>
+
+        <h1>
+          Built for the next generation
+          <br class="desktop-break" />
+          of <span>software.</span>
+        </h1>
+
+        <p class="hero-description">
+          We're building the infrastructure that helps AI-generated
+          applications and agents move beyond code and into reliable,
+          real-world use.
+        </p>
+      </div>
+    </section>
+
+    <!-- Company Journey -->
+    <section class="company-story">
+      <div class="story-inner">
+
+        <div class="journey-heading">
+          <h2>Building Nixora</h2>
+
+          <p>A look at our progress so far.</p>
+        </div>
+
+        <div class="timeline-grid">
+          {milestones.map((milestone) => (
+            <article class="timeline-card">
+              <span class="timeline-date">{milestone.date}</span>
+
+              <h3>{milestone.title}</h3>
+
+              <p>{milestone.description}</p>
+            </article>
+          ))}
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Long-Term Vision -->
+    <AboutLongTermVision />
+
+    <!-- Target Customers -->
+    <AboutTargetCustomers />
+
+    <!-- Founder -->
+    <Founder />
+
+    <!-- Final CTA -->
+    <FinalCTA />
+  </div>
+</InnerLayout>
+
+<style>
+  .about-page {
+    position: relative;
+    overflow: clip;
+    color: #fff;
+  }
+
+  .about-hero {
+    position: relative;
+    padding: 4rem 1.5rem 3.5rem;
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .about-hero {
+      padding: 3rem 1.35rem 2.5rem;
+    }
+  }
+
+  .about-hero::before {
+    display: none;
+  }
+
+  .about-hero-inner {
+    position: relative;
+    max-width: 850px;
+    margin: 0 auto;
+  }
+
+  .eyebrow-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    border-radius: 9999px;
+    background: rgba(167, 139, 250, 0.08);
+    color: #c4b5fd;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+  }
+
+  .about-hero h1 {
+    margin: 1.15rem auto 0;
+    font-size: clamp(2.25rem, 5vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+    color: #fff;
+  }
+
+  .about-hero h1 span {
+    color: #a78bfa;
+  }
+
+  .hero-description {
+    max-width: 620px;
+    margin: 1.4rem auto 0;
+    color: #a1a1aa;
+    font-size: 0.95rem;
+    line-height: 1.85;
+  }
+
+  /* Company Story */
+  .company-story {
+    position: relative;
+    padding: 3rem 1.5rem 6rem;
+  }
+
+  .story-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  /* Timeline Heading */
+  .journey-heading {
+    text-align: center;
+  }
+
+  .journey-heading h2,
+  .problem-section h2 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(1.55rem, 3vw, 2rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+  }
+
+  .journey-heading p {
+    margin: 0.65rem 0 0;
+    color: #71717a;
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  /* Timeline Cards */
+  .timeline-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+
+  .timeline-card {
+    display: flex;
+    min-height: 200px;
+    flex-direction: column;
+    align-items: center;
+    padding: 2.25rem 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: #101217;
+    text-align: center;
+    transition:
+      border-color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .timeline-card:hover {
+    border-color: rgba(167, 139, 250, 0.35);
+    transform: translateY(-2px);
+  }
+
+  .timeline-date {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    border-radius: 999px;
+    background: rgba(167, 139, 250, 0.06);
+    color: #a78bfa;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .timeline-card h3 {
+    margin: 1.25rem 0 0;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 550;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+
+  .timeline-card p {
+    max-width: 390px;
+    margin: 0.75rem 0 0;
+    color: #a1a1aa;
+    font-size: 0.85rem;
+    line-height: 1.8;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .about-hero {
+      padding: 1rem 1.35rem 2rem;
+    }
+
+    .desktop-break {
+      display: none;
+    }
+
+    .company-story {
+      padding: 2.5rem 1.35rem 4.5rem;
+    }
+
+    .timeline-grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .timeline-card {
+      min-height: auto;
+      padding: 2rem 1.5rem;
+    }
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .timeline-card {
+      transition: none;
+    }
+  }
+</style>

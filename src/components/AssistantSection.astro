@@ -1,0 +1,273 @@
+---
+---
+
+<section class="control-plane">
+  <div class="control-container">
+    <!-- Intro -->
+    <div class="control-intro">
+      <div class="control-kicker-pill">
+        <span class="kicker-dot"></span>
+        <span>Operational architecture</span>
+      </div>
+
+      <h2 class="control-heading">
+        It's not just deployment
+      </h2>
+
+      <p class="control-description">
+        Deployment is where Nixora starts. The broader goal is to provide one
+        operational layer for the applications and AI agents built with AI.
+      </p>
+    </div>
+
+    <!-- Architecture -->
+    <div class="control-grid">
+      <!-- Today -->
+      <div class="control-card today-card">
+        <div class="card-content">
+          <p class="card-label">Today</p>
+
+          <h3 class="card-title">
+            Deploy &amp; diagnose
+          </h3>
+
+          <p class="card-description">
+            Deploy applications through Nixora's CLI and diagnose deployment
+            failures to understand what went wrong and what needs to change.
+          </p>
+        </div>
+      </div>
+
+      <!-- Nixora's direction -->
+      <div class="control-card direction-card">
+        <div class="card-content">
+          <p class="card-label">
+            Nixora's direction
+          </p>
+
+          <h3 class="card-title direction-title">
+            A control plane for applications and agents
+          </h3>
+
+          <p class="card-description">
+            Extend beyond deployment to manage the software lifecycle from
+            testing and releases to monitoring, troubleshooting, scaling, and
+            governance. Enable AI agents to interact with infrastructure
+            through MCP-based workflows and controlled permissions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .control-plane {
+    position: relative;
+    overflow: clip;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  .control-container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .control-intro {
+    max-width: 48rem;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .control-heading {
+    margin: 0;
+    color: #f4f4f6;
+    font-size: 1.875rem;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+
+  .control-description {
+    max-width: 42rem;
+    margin: 1.5rem auto 0;
+    color: rgb(255 255 255 / 70%);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .control-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .control-card {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: #111217;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .today-card {
+    background: #111217;
+  }
+
+  .direction-card {
+    position: relative;
+    border-color: rgba(167, 139, 250, 0.25);
+    background: #141620;
+  }
+
+  .card-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .card-label {
+    margin: 0;
+    color: #a1a1aa;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .direction-card .card-label {
+    color: #a78bfa;
+  }
+
+  .card-title {
+    margin: 0.75rem 0 0;
+    color: #f4f4f6;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+  }
+
+  .direction-title {
+    max-width: none;
+    font-size: 1.25rem;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+  }
+
+  .card-description {
+    margin: 0.75rem 0 0;
+    color: #a1a1aa;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
+  .direction-card .card-description {
+    color: #a1a1aa;
+  }
+
+  @media (max-width: 639px) {
+    .direction-title {
+      white-space: normal;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .control-plane {
+      padding: 2.5rem 2rem 5rem;
+    }
+
+    .control-heading {
+      font-size: 2.25rem;
+    }
+
+    .control-description {
+      font-size: 1.125rem;
+      line-height: 2rem;
+    }
+
+    .control-grid {
+      gap: 1.25rem;
+      margin-top: 3.5rem;
+    }
+
+    .control-card {
+      padding: 2rem;
+    }
+
+    .card-title {
+      font-size: 1.5rem;
+    }
+
+    .direction-title {
+      font-size: 1.75rem;
+    }
+
+    .card-description {
+      font-size: 1.0625rem;
+      line-height: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .control-plane {
+      padding: 3rem 3rem 6rem;
+    }
+
+    .control-heading {
+      font-size: 3rem;
+    }
+
+    .control-grid {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 1.5rem;
+      margin-top: 4rem;
+      align-items: stretch;
+    }
+
+    .control-card {
+      padding: 2.25rem;
+    }
+
+    .direction-card {
+      min-height: 100%;
+    }
+
+    .direction-title {
+      font-size: 1.625rem;
+      line-height: 1.3;
+      white-space: normal;
+    }
+  }
+
+  .control-kicker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    margin-bottom: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #cbd5e1;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+    flex-shrink: 0;
+  }
+</style>

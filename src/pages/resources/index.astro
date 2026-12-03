@@ -1,0 +1,118 @@
+---
+import InnerLayout from '../../layouts/InnerLayout.astro';
+import ResourcesList from '../../components/ResourcesList.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://nixora.co.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Resources",
+      "item": "https://nixora.co.in/resources/"
+    }
+  ]
+};
+---
+
+<InnerLayout
+  title="Developer Resources & Technical Guides | Nixora"
+  description="Technical guides, cloud deployment architecture, Model Context Protocol (MCP), and tutorials for developers building with AI coding agents."
+  jsonLd={breadcrumbSchema}
+>
+  <div class="resources-page">
+    <header class="resources-header">
+      <div class="resources-kicker-pill">
+        <span class="kicker-dot"></span>
+        <span>Engineering &amp; architecture</span>
+      </div>
+
+      <h1 class="resources-headline">
+        Technical Guides & Architecture
+      </h1>
+
+      <p class="resources-subhead">
+        Practical engineering guides on AI agent infrastructure, zero-config deployment pipelines, Model Context Protocol (MCP), and production reliability.
+      </p>
+    </header>
+
+    <ResourcesList />
+    <FinalCTA />
+  </div>
+</InnerLayout>
+
+<style>
+  .resources-page {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+    box-sizing: border-box;
+  }
+
+  .resources-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto;
+    gap: 1.15rem;
+  }
+
+  .resources-kicker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #cbd5e1;
+    font-size: 0.75rem;
+    font-weight: 500;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+  }
+
+  .resources-headline {
+    margin: 0;
+    color: #f4f4f6;
+    font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+
+  .resources-subhead {
+    max-width: 680px;
+    margin: 0;
+    color: #a1a1aa;
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
+
+  @media (max-width: 768px) {
+    .resources-page {
+      padding: 3rem 1.25rem 4rem;
+      gap: 2.5rem;
+    }
+  }
+</style>

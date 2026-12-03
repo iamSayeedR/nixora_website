@@ -1,0 +1,441 @@
+---
+const traditionalSteps = [
+  { num: "01", title: "AI generates code", status: "Fast", tone: "neutral" },
+  { num: "02", title: "Write Dockerfile", status: "Manual", tone: "warn" },
+  { num: "03", title: "Debug port 3000 collision", status: "Blocked", tone: "error" },
+  { num: "04", title: "Configure proxy & TLS", status: "Manual", tone: "warn" },
+  { num: "05", title: "EADDRINUSE crash loop", status: "Failed", tone: "error" },
+];
+
+const nixoraSteps = [
+  { num: "01", title: "AI generates code", meta: "Cursor / Claude / Codex" },
+  { num: "02", title: "Auto-detect & containerize", meta: "Zero Dockerfile" },
+  { num: "03", title: "Provision compute & TLS", meta: "Isolated sandbox" },
+  { num: "04", title: "Live HTTPS + diagnostics", meta: "12.3s" },
+];
+---
+
+<section class="why-infra-section" id="why-traditional-infra-fails">
+  <div class="why-infra-container">
+    <div class="why-infra-header">
+      <div class="why-kicker-pill">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>The operational bottleneck</span>
+      </div>
+      <h2 class="why-infra-headline">Why traditional infra fails AI code</h2>
+      <p class="why-infra-desc">
+        AI agents write applications in seconds. Manual Dockerfiles, port mapping, and TLS setup turn every change into debugging drag.
+      </p>
+    </div>
+
+    <div class="compare-anim-grid" id="arch-compare-anim">
+      <!-- Left: Traditional Animated Friction -->
+      <div class="compare-panel compare-panel-trad">
+        <div class="panel-top">
+          <div class="panel-title-wrap">
+            <span class="panel-dot panel-dot-red" aria-hidden="true"></span>
+            <h3>Traditional workflow</h3>
+          </div>
+          <span class="panel-badge-red" data-trad-status>20–45 mins manual</span>
+        </div>
+
+        <div class="anim-step-list">
+          {traditionalSteps.map((step, idx) => (
+            <div class={`anim-step-row trad-step tone-${step.tone}`} data-trad-step={idx}>
+              <span class="step-num">{step.num}</span>
+              <span class="step-title">{step.title}</span>
+              <span class="step-chip">{step.status}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="panel-footer-note panel-footer-error">
+          <code>[FATAL] listen EADDRINUSE 0.0.0.0:3000</code>
+        </div>
+      </div>
+
+      <!-- Right: Nixora Automated Pipeline -->
+      <div class="compare-panel compare-panel-nixora">
+        <div class="panel-top">
+          <div class="panel-title-wrap">
+            <span class="panel-dot panel-dot-green" aria-hidden="true"></span>
+            <h3>With Nixora</h3>
+          </div>
+          <span class="panel-badge-green" data-nix-status>Automated</span>
+        </div>
+
+        <div class="anim-step-list">
+          {nixoraSteps.map((step, idx) => (
+            <div class="anim-step-row nix-step" data-nix-step={idx}>
+              <span class="step-num">{step.num}</span>
+              <span class="step-title">{step.title}</span>
+              <span class="step-chip step-chip-nix">{step.meta}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="panel-footer-note panel-footer-live" data-nix-live>
+          <span class="live-check">✓</span>
+          <code>https://app.nixora.co.in</code>
+          <span class="live-time">12.3s</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initArchComparison() {
+    const root = document.getElementById("arch-compare-anim");
+    if (!root) return;
+
+    if ((root as any)._archCleanup) {
+      (root as any)._archCleanup();
+    }
+
+    const tradSteps = Array.from(root.querySelectorAll<HTMLElement>("[data-trad-step]"));
+    const nixSteps = Array.from(root.querySelectorAll<HTMLElement>("[data-nix-step]"));
+    const nixLive = root.querySelector<HTMLElement>("[data-nix-live]");
+
+    let isVisible = false;
+    let active = false;
+    let timer: number | null = null;
+    let tick = 0;
+
+    const updateTick = () => {
+      const tradIdx = tick % tradSteps.length;
+      const nixIdx = Math.min(tick % (nixSteps.length + 2), nixSteps.length - 1);
+      const nixComplete = tick % (nixSteps.length + 2) >= nixSteps.length - 1;
+
+      tradSteps.forEach((el, i) => {
+        el.classList.toggle("is-active", i === tradIdx);
+        el.classList.toggle("is-passed", i < tradIdx);
+      });
+
+      nixSteps.forEach((el, i) => {
+        el.classList.toggle("is-active", i === nixIdx && !nixComplete);
+        el.classList.toggle("is-done", i <= nixIdx || nixComplete);
+      });
+
+      nixLive?.classList.toggle("is-ready", nixComplete);
+      tick++;
+    };
+
+    const start = () => {
+      if (active || !isVisible) return;
+      active = true;
+      updateTick();
+      timer = window.setInterval(updateTick, 1100);
+    };
+
+    const stop = () => {
+      if (timer !== null) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+      active = false;
+    };
+
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) start();
+        else stop();
+      },
+      { threshold: 0.1 }
+    );
+    obs.observe(root);
+
+    (root as any)._archCleanup = () => {
+      stop();
+      obs.disconnect();
+    };
+  }
+
+  initArchComparison();
+  document.addEventListener("astro:page-load", initArchComparison);
+</script>
+
+<style>
+  .why-infra-section {
+    padding: 4.5rem 1.5rem 2.5rem;
+    color: #f4f4f6;
+  }
+
+  .why-infra-container {
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+
+  .why-infra-header {
+    max-width: 44rem;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+  }
+
+  .why-kicker-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #cbd5e1;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+  }
+
+  .why-infra-headline {
+    margin: 0;
+    color: #f4f4f6;
+    font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+
+  .why-infra-desc {
+    margin: 1rem auto 0;
+    color: #94a3b8;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .compare-anim-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .compare-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    background: #0d0f14;
+    min-width: 0;
+  }
+
+  .compare-panel-nixora {
+    border-color: rgba(167, 139, 250, 0.22);
+    background: #10121a;
+  }
+
+  .panel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .panel-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .panel-title-wrap h3 {
+    margin: 0;
+    color: #f4f4f6;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .panel-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  .panel-dot-red { background: #f87171; }
+  .panel-dot-green { background: #4ade80; }
+
+  .panel-badge-red,
+  .panel-badge-green {
+    font-family: "Fira Code", monospace;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .panel-badge-red {
+    color: #fca5a5;
+    background: rgba(248, 113, 113, 0.08);
+    border: 1px solid rgba(248, 113, 113, 0.2);
+  }
+
+  .panel-badge-green {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.08);
+    border: 1px solid rgba(74, 222, 128, 0.2);
+  }
+
+  .anim-step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+  }
+
+  .anim-step-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    background: #12151d;
+    opacity: 0.55;
+    transition: opacity 250ms ease, border-color 250ms ease, background-color 250ms ease, transform 250ms ease;
+  }
+
+  .anim-step-row.is-passed,
+  .anim-step-row.is-done {
+    opacity: 0.9;
+  }
+
+  .anim-step-row.is-active {
+    opacity: 1;
+    transform: translateX(3px);
+  }
+
+  .trad-step.is-active {
+    border-color: rgba(248, 113, 113, 0.35);
+    background: rgba(248, 113, 113, 0.05);
+  }
+
+  .nix-step.is-done {
+    border-color: rgba(74, 222, 128, 0.2);
+  }
+
+  .nix-step.is-active {
+    border-color: rgba(167, 139, 250, 0.45);
+    background: #161926;
+  }
+
+  .step-num {
+    font-family: "Fira Code", monospace;
+    font-size: 0.75rem;
+    color: #64748b;
+    flex-shrink: 0;
+  }
+
+  .step-title {
+    flex: 1;
+    font-size: 0.875rem;
+    color: #e2e8f0;
+    min-width: 0;
+  }
+
+  .step-chip {
+    font-family: "Fira Code", monospace;
+    font-size: 0.7rem;
+    padding: 2px 7px;
+    border-radius: 4px;
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    white-space: nowrap;
+  }
+
+  .tone-error .step-chip {
+    color: #fca5a5;
+    background: rgba(248, 113, 113, 0.08);
+    border-color: rgba(248, 113, 113, 0.2);
+  }
+
+  .tone-warn .step-chip {
+    color: #fcd34d;
+    background: rgba(251, 191, 36, 0.08);
+    border-color: rgba(251, 191, 36, 0.2);
+  }
+
+  .step-chip-nix {
+    color: #c4b5fd;
+    background: rgba(167, 139, 250, 0.08);
+    border-color: rgba(167, 139, 250, 0.2);
+  }
+
+  .panel-footer-note {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+  }
+
+  .panel-footer-error {
+    background: rgba(248, 113, 113, 0.06);
+    border: 1px solid rgba(248, 113, 113, 0.2);
+    color: #fca5a5;
+    overflow-x: auto;
+  }
+
+  .panel-footer-error code {
+    font-family: "Fira Code", monospace;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .panel-footer-live {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    opacity: 0.55;
+    transition: opacity 250ms ease, border-color 250ms ease, background-color 250ms ease;
+  }
+
+  .panel-footer-live.is-ready {
+    opacity: 1;
+    background: rgba(74, 222, 128, 0.06);
+    border-color: rgba(74, 222, 128, 0.25);
+  }
+
+  .live-check {
+    color: #4ade80;
+    font-weight: 600;
+  }
+
+  .panel-footer-live code {
+    flex: 1;
+    font-family: "Fira Code", monospace;
+    font-size: 0.78rem;
+    color: #c4b5fd;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .live-time {
+    font-family: "Fira Code", monospace;
+    font-size: 0.72rem;
+    color: #4ade80;
+  }
+
+  @media (max-width: 860px) {
+    .compare-anim-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anim-step-row,
+    .panel-footer-live {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>

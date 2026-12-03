@@ -1,0 +1,548 @@
+---
+const steps = [
+  {
+    step: "01",
+    actor: "AI coding agent",
+    role: "agent",
+    title: "Generate",
+    description: "Writes app code, dependencies, and config.",
+    event: "agent -> workspace: wrote server.js & package.json",
+  },
+  {
+    step: "02",
+    actor: "AI coding agent",
+    role: "agent",
+    title: "Request",
+    description: "Calls Nixora to deploy the build.",
+    event: "agent -> mcp: deploy_app({ dir: './my-api' })",
+  },
+  {
+    step: "03",
+    actor: "Nixora",
+    role: "nixora",
+    title: "Deploy",
+    description: "Builds runtime and starts the process.",
+    event: "nixora: provisioning runtime node@20...",
+  },
+  {
+    step: "04",
+    actor: "Nixora",
+    role: "nixora",
+    title: "Diagnose",
+    description: "Captures logs and isolates root cause.",
+    event: "nixora: detected EADDRINUSE on 0.0.0.0:3000",
+  },
+  {
+    step: "05",
+    actor: "AI coding agent",
+    role: "agent",
+    title: "Correct",
+    description: "Patches port binding from diagnostic data.",
+    event: "agent -> patch: server.listen(process.env.PORT)",
+  },
+  {
+    step: "06",
+    actor: "Nixora",
+    role: "nixora",
+    title: "Verify",
+    description: "Re-deploys and confirms HTTP 200 health.",
+    event: "nixora: HTTP 200 OK · https://app.nixora.co.in",
+  },
+  {
+    step: "07",
+    actor: "Nixora",
+    role: "nixora",
+    title: "Manage",
+    description: "Streams live status back to the agent.",
+    event: "nixora -> mcp: status=healthy, uptime=99.98%",
+  },
+];
+---
+
+<section id="agent-workflow" class="agent-workflow-section">
+  <div class="agent-workflow-container">
+    <div class="section-header">
+      <div class="section-kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>Agent workflow</span>
+      </div>
+      <h2 class="section-title">Closed-loop agent deployment</h2>
+      <p class="section-subtitle">
+        Coding agents write and patch code while Nixora executes builds, diagnoses failures, and verifies live health.
+      </p>
+    </div>
+
+    <div class="workflow-panel" id="agent-wf-panel">
+      <div class="wf-ticker-bar">
+        <div class="wf-ticker-left">
+          <span class="wf-live-dot" aria-hidden="true"></span>
+          <span class="wf-step-counter" id="wf-step-counter">01 / 07</span>
+          <span class="wf-actor-badge" id="wf-actor-badge">AI coding agent</span>
+          <code class="wf-event-text" id="wf-event-text">agent -> workspace: wrote server.js &amp; package.json</code>
+        </div>
+        <div class="wf-ticker-controls">
+          <span class="wf-hint">Click any step</span>
+          <button type="button" class="wf-toggle-btn" id="wf-toggle-btn" aria-label="Pause workflow animation">
+            Pause
+          </button>
+        </div>
+      </div>
+
+      <div class="wf-progress-track" aria-hidden="true">
+        <div class="wf-progress-fill" id="wf-progress-fill"></div>
+      </div>
+
+      <div class="wf-grid" role="tablist" aria-label="Agent deployment loop steps">
+        {
+          steps.map((item, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? "true" : "false"}
+              class={`wf-step-card ${idx === 0 ? "is-active" : ""}`}
+              data-wf-index={idx}
+              data-wf-role={item.role}
+              data-wf-actor={item.actor}
+              data-wf-event={item.event}
+            >
+              <div class="wf-step-top">
+                <span class="wf-step-num">{item.step}</span>
+                <span class={`wf-role-tag ${item.role === "nixora" ? "is-nixora" : "is-agent"}`}>
+                  {item.role === "nixora" ? "Nixora" : "Agent"}
+                </span>
+              </div>
+              <h3 class="wf-step-title">{item.title}</h3>
+              <p class="wf-step-desc">{item.description}</p>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="wf-capabilities">
+        <div class="wf-cap-item">
+          <div class="wf-cap-head">
+            <span class="wf-cap-title">MCP integration</span>
+            <span class="wf-cap-pill">In development</span>
+          </div>
+          <p class="wf-cap-desc">Structured tool access so AI coding agents can deploy, read diagnostics, and inspect live state.</p>
+        </div>
+        <div class="wf-cap-item">
+          <div class="wf-cap-head">
+            <span class="wf-cap-title">Permissions &amp; audit trails</span>
+            <span class="wf-cap-pill">In development</span>
+          </div>
+          <p class="wf-cap-desc">Scoped execution boundaries with verifiable logs for every agent-initiated infrastructure action.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const panel = document.getElementById("agent-wf-panel");
+    if (!panel) return;
+
+    const cards = Array.from(panel.querySelectorAll<HTMLButtonElement>("[data-wf-index]"));
+    const counterEl = document.getElementById("wf-step-counter");
+    const actorEl = document.getElementById("wf-actor-badge");
+    const eventEl = document.getElementById("wf-event-text");
+    const fillEl = document.getElementById("wf-progress-fill");
+    const toggleBtn = document.getElementById("wf-toggle-btn");
+
+    if (!cards.length) return;
+
+    let current = 0;
+    let paused = false;
+    let timer: ReturnType<typeof setInterval> | null = null;
+
+    function setActive(index: number) {
+      current = index;
+      const target = cards[index];
+      if (!target) return;
+
+      const role = target.dataset.wfRole || "agent";
+      const actor = target.dataset.wfActor || "";
+      const evt = target.dataset.wfEvent || "";
+
+      cards.forEach((card, i) => {
+        const active = i === index;
+        card.classList.toggle("is-active", active);
+        card.setAttribute("aria-selected", active ? "true" : "false");
+      });
+
+      if (counterEl) {
+        counterEl.textContent = `0${index + 1} / 0${cards.length}`;
+      }
+      if (actorEl) {
+        actorEl.textContent = actor;
+        actorEl.classList.toggle("is-nixora", role === "nixora");
+      }
+      if (eventEl) {
+        eventEl.textContent = evt;
+      }
+      if (fillEl) {
+        const pct = ((index + 1) / cards.length) * 100;
+        fillEl.style.width = `${pct}%`;
+      }
+    }
+
+    function startLoop() {
+      if (paused || timer) return;
+      timer = setInterval(() => {
+        setActive((current + 1) % cards.length);
+      }, 1800);
+    }
+
+    function stopLoop() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    cards.forEach((card, idx) => {
+      card.addEventListener("click", () => {
+        setActive(idx);
+      });
+    });
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        paused = !paused;
+        toggleBtn.textContent = paused ? "Play" : "Pause";
+        if (paused) {
+          stopLoop();
+        } else {
+          startLoop();
+        }
+      });
+    }
+
+    setActive(0);
+    startLoop();
+  })();
+</script>
+
+<style>
+  .agent-workflow-section {
+    padding: 5.5rem 1.5rem;
+    position: relative;
+  }
+
+  .agent-workflow-container {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 2.75rem;
+  }
+
+  .section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.8125rem;
+    color: #cbd5e1;
+    margin-bottom: 1.25rem;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #a78bfa;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: #f8fafc;
+    margin: 0 0 0.85rem;
+    line-height: 1.15;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  .workflow-panel {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 1.25rem;
+  }
+
+  .wf-ticker-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    margin-bottom: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .wf-ticker-left {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+    flex: 1 1 320px;
+    flex-wrap: wrap;
+  }
+
+  .wf-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: #4ade80;
+    flex-shrink: 0;
+  }
+
+  .wf-step-counter {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+    color: #94a3b8;
+    flex-shrink: 0;
+  }
+
+  .wf-actor-badge {
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.2rem 0.55rem;
+    border-radius: 9999px;
+    background: rgba(167, 139, 250, 0.14);
+    color: #c4b5fd;
+    border: 1px solid rgba(167, 139, 250, 0.28);
+    flex-shrink: 0;
+  }
+
+  .wf-actor-badge.is-nixora {
+    background: rgba(74, 222, 128, 0.12);
+    color: #86efac;
+    border-color: rgba(74, 222, 128, 0.28);
+  }
+
+  .wf-event-text {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8125rem;
+    color: #e2e8f0;
+    overflow-wrap: anywhere;
+  }
+
+  .wf-ticker-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .wf-hint {
+    font-size: 0.75rem;
+    color: #64748b;
+  }
+
+  .wf-toggle-btn {
+    padding: 0.3rem 0.75rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .wf-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+
+  .wf-progress-track {
+    height: 2px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+
+  .wf-progress-fill {
+    height: 100%;
+    width: 14.28%;
+    background: linear-gradient(90deg, #a78bfa, #4ade80);
+    transition: width 0.35s ease;
+  }
+
+  .wf-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .wf-step-card {
+    text-align: left;
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 0.9rem 0.85rem;
+    cursor: pointer;
+    transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .wf-step-card:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .wf-step-card.is-active {
+    background: #161a24;
+    border-color: rgba(167, 139, 250, 0.55);
+    transform: translateY(-2px);
+  }
+
+  .wf-step-card.is-active[data-wf-role="nixora"] {
+    border-color: rgba(74, 222, 128, 0.5);
+  }
+
+  .wf-step-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+  }
+
+  .wf-step-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    color: #64748b;
+  }
+
+  .wf-step-card.is-active .wf-step-num {
+    color: #e2e8f0;
+  }
+
+  .wf-role-tag {
+    font-size: 0.6875rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #c4b5fd;
+    background: rgba(167, 139, 250, 0.1);
+  }
+
+  .wf-role-tag.is-nixora {
+    color: #86efac;
+    background: rgba(74, 222, 128, 0.1);
+  }
+
+  .wf-step-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #f8fafc;
+    margin: 0;
+  }
+
+  .wf-step-desc {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  .wf-capabilities {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+  }
+
+  .wf-cap-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+  }
+
+  .wf-cap-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  .wf-cap-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #f1f5f9;
+  }
+
+  .wf-cap-pill {
+    font-size: 0.72rem;
+    color: #c4b5fd;
+    padding: 0.15rem 0.55rem;
+    border-radius: 9999px;
+    background: rgba(167, 139, 250, 0.1);
+    border: 1px solid rgba(167, 139, 250, 0.22);
+  }
+
+  .wf-cap-desc {
+    font-size: 0.83rem;
+    line-height: 1.5;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .wf-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .agent-workflow-section {
+      padding: 4rem 1rem;
+    }
+
+    .workflow-panel {
+      padding: 0.9rem;
+    }
+
+    .wf-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wf-capabilities {
+      grid-template-columns: 1fr;
+    }
+
+    .wf-hint {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wf-progress-fill,
+    .wf-step-card {
+      transition: none;
+    }
+  }
+</style>

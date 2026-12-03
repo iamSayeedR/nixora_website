@@ -1,0 +1,101 @@
+---
+import ResourceArticleLayout from "../../layouts/ResourceArticleLayout.astro";
+
+const articleTitle = "Model Context Protocol (MCP) for Cloud Infrastructure & AI Agent Deployment";
+const articleDescription = "Learn how the Model Context Protocol (MCP) enables AI agents like Claude Code, Cursor, and Codex to directly provision, monitor, and govern cloud infrastructure.";
+const canonicalURL = "https://nixora.co.in/resources/mcp-server-cloud-infrastructure-guide/";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": articleTitle,
+  "description": articleDescription,
+  "author": {
+    "@type": "Organization",
+    "name": "Nixora",
+    "url": "https://nixora.co.in/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Nixora",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://nixora.co.in/logo-full.jpg"
+    }
+  },
+  "datePublished": "2026-09-27",
+  "dateModified": "2026-11-08",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": canonicalURL
+  }
+};
+---
+
+<ResourceArticleLayout
+  title="MCP for Cloud Infrastructure & AI Agents | Nixora"
+  description={articleDescription}
+  jsonLd={jsonLd}
+  category="Architecture guide"
+  date="September 2026"
+  readTime="5 min read"
+  headline={articleTitle}
+  lead="An architectural deep dive into how Model Context Protocol (MCP) servers allow AI coding agents to interact directly with cloud control planes, manage application lifecycles, and enforce granular permissions."
+>
+  <p class="article-paragraph">
+    The Model Context Protocol (MCP) is an open specification designed to connect AI models with external tools, APIs, and data sources securely. While MCP is widely recognized for local file reading and database queries, its application as a cloud infrastructure control plane interface represents a paradigm shift for AI agent workflows.
+  </p>
+
+  <section class="article-section">
+    <div>
+      <h2 class="section-heading">Why Infrastructure Needs Agent-Native Interfaces</h2>
+      <div class="section-divider"></div>
+    </div>
+    <p class="article-paragraph">
+      Traditional cloud deployment APIs (AWS SDKs, Terraform, Kubernetes manifests) are designed for human DevOps engineers. They require complex IAM roles, state file management, and verbose configuration parameters. When AI coding agents attempt to manage cloud resources using human DevOps primitives, they encounter friction:
+    </p>
+    <ul class="article-list">
+      <li><strong>Credential Risk:</strong> Granting full cloud API access keys to LLM tools creates security risks if agents hallucinate or execute unsafe commands.</li>
+      <li><strong>Lack of Audit Trails:</strong> Cloud logs track raw API calls but lack semantic context regarding which AI agent initiated a change and why.</li>
+      <li><strong>State Drift:</strong> AI-generated code iterations can leave behind dangling containers, orphaned security groups, and unmapped ports.</li>
+    </ul>
+  </section>
+
+  <section class="article-section">
+    <div>
+      <h2 class="section-heading">How Nixora Uses MCP as a Control Plane Target</h2>
+      <div class="section-divider"></div>
+    </div>
+    <p class="article-paragraph">
+      Nixora provides an MCP server interface that translates high-level AI agent intentions into governed, automated cloud actions. Instead of giving AI agents raw root AWS credentials, agents communicate with Nixora via standardized MCP tool calls:
+    </p>
+    <pre class="article-code-block"><code>Agent → MCP Tool Call (nixora_deploy) → Nixora Control Plane → Managed AWS Infra</code></pre>
+
+    <div class="subsection">
+      <h3 class="subsection-heading">Key MCP Capabilities in Nixora</h3>
+      <ul class="article-list">
+        <li><strong>Per-Agent Permissions:</strong> Enforce granular scoping so a junior coding agent can deploy preview environments, while production promotions require explicit permission tokens.</li>
+        <li><strong>Real-Time Diagnostics Feedback:</strong> If a deployment fails, the Nixora MCP server returns structured error diagnostics directly into the AI agent's context window for immediate automated repair.</li>
+        <li><strong>Centralized Audit Trail:</strong> Every container push, port binding, and status check is logged with full agent identity and prompt metadata.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="article-cta">
+    <h2 class="cta-heading">Explore Nixora's Product Architecture</h2>
+    <div class="cta-content">
+      <p class="article-paragraph">
+        Learn how Nixora is building the control plane for AI-generated software and AI agents.
+      </p>
+    </div>
+    <div class="cta-footer">
+      <a href="/product/" class="shiny-cta cta-primary-btn">
+        <span>View Product Architecture</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16">
+          <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+        </svg>
+      </a>
+      <a href="/resources" class="resources-link">Browse All Developer Resources →</a>
+    </div>
+  </section>
+</ResourceArticleLayout>

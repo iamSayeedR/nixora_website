@@ -1,0 +1,758 @@
+---
+const phases = [
+  {
+    id: "today",
+    tabLabel: "Today",
+    subLabel: "Deploy & Diagnose",
+    status: "Live today",
+    live: true,
+    title: "CLI deployment and failure diagnosis",
+    description:
+      "Deploy applications directly from your workspace, inspect structured failure diagnostics, and share live HTTPS endpoints.",
+    highlights: [
+      "Zero-config runtime detection & build",
+      "Root-cause failure diagnosis from logs",
+      "Managed HTTPS hosting & shareable URLs",
+    ],
+  },
+  {
+    id: "next",
+    tabLabel: "Next",
+    subLabel: "MCP & Agent Access",
+    status: "In development",
+    live: false,
+    title: "Structured agent control via MCP",
+    description:
+      "Expose deployment, log inspection, and live verification as structured tools for AI coding agents and web dashboards.",
+    highlights: [
+      "Native MCP server for coding agents",
+      "Project & revision web dashboard",
+      "Scoped tokens and action audit logs",
+    ],
+  },
+  {
+    id: "observability",
+    tabLabel: "Later",
+    subLabel: "Observability & Scaling",
+    status: "Roadmap",
+    live: false,
+    title: "Telemetry, routing, and elastic scaling",
+    description:
+      "Correlate runtime metrics with deployment revisions, route traffic safely, and scale workloads with demand.",
+    highlights: [
+      "Revision-aware latency & error telemetry",
+      "Zero-downtime traffic shifting",
+      "Automatic horizontal scaling policies",
+    ],
+  },
+  {
+    id: "autopilot",
+    tabLabel: "Later",
+    subLabel: "Governance & Autopilot",
+    status: "Roadmap",
+    live: false,
+    title: "Policy-bounded autonomous operations",
+    description:
+      "Enforce team guardrails while allowing Nixora to detect regressions, isolate faulty revisions, and verify recovery.",
+    highlights: [
+      "Policy guardrails & approval thresholds",
+      "Automated rollback on health regressions",
+      "Continuous post-deploy verification",
+    ],
+  },
+];
+---
+
+<section id="product-architecture" class="arch-explorer-section">
+  <div class="arch-explorer-container">
+    <div class="section-header">
+      <div class="section-kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>Capabilities &amp; roadmap</span>
+      </div>
+      <h2 class="section-title">Built for today, architected for autonomous scale</h2>
+      <p class="section-subtitle">
+        Explore what runs in production today and how the control plane expands across upcoming phases.
+      </p>
+    </div>
+
+    <div class="explorer-shell" id="roadmap-explorer">
+      <div class="explorer-tabs" role="tablist" aria-label="Product capability phases">
+        {
+          phases.map((phase, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? "true" : "false"}
+              class={`explorer-tab ${idx === 0 ? "is-active" : ""}`}
+              data-phase-index={idx}
+            >
+              <div class="tab-top">
+                <span class={`tab-badge ${phase.live ? "is-live" : ""}`}>
+                  {phase.live && <span class="live-dot" aria-hidden="true"></span>}
+                  {phase.tabLabel}
+                </span>
+                <span class="tab-status-text">{phase.status}</span>
+              </div>
+              <div class="tab-title">{phase.subLabel}</div>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="explorer-stage">
+        {
+          phases.map((phase, idx) => (
+            <div
+              class={`explorer-panel ${idx === 0 ? "is-active" : ""}`}
+              data-phase-panel={idx}
+              role="tabpanel"
+              hidden={idx !== 0}
+            >
+              <div class="panel-info">
+                <div class="panel-meta">
+                  <span class={`panel-pill ${phase.live ? "is-live" : ""}`}>{phase.status}</span>
+                </div>
+                <h3 class="panel-title">{phase.title}</h3>
+                <p class="panel-desc">{phase.description}</p>
+                <ul class="panel-highlights">
+                  {phase.highlights.map((item) => (
+                    <li>
+                      <span class="hl-dot" aria-hidden="true"></span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="panel-visual">
+                {phase.id === "today" && (
+                  <div class="vis-card">
+                    <div class="vis-head">
+                      <span>nixora-cli · live</span>
+                      <span class="vis-tag is-live">Active</span>
+                    </div>
+                    <div class="vis-terminal">
+                      <div class="vis-cmd">$ nixora deploy</div>
+                      <div class="vis-step-row is-s1">-> scanning runtime: node@20</div>
+                      <div class="vis-step-row is-s2">-> building image &amp; checking health</div>
+                      <div class="vis-step-row is-s3 is-ok">ok: https://app.nixora.co.in (12.3s)</div>
+                    </div>
+                  </div>
+                )}
+
+                {phase.id === "next" && (
+                  <div class="vis-card">
+                    <div class="vis-head">
+                      <span>mcp-bridge · preview</span>
+                      <span class="vis-tag">Next</span>
+                    </div>
+                    <div class="mcp-flow-vis">
+                      <div class="mcp-node">AI Coding Agent</div>
+                      <div class="mcp-link">
+                        <span class="mcp-packet"></span>
+                        <code>deploy_app()</code>
+                      </div>
+                      <div class="mcp-node is-accent">Nixora Control Plane</div>
+                      <div class="mcp-link">
+                        <span class="mcp-packet is-delayed"></span>
+                        <code>status: healthy</code>
+                      </div>
+                      <div class="mcp-node is-ok">Verified Endpoint</div>
+                    </div>
+                  </div>
+                )}
+
+                {phase.id === "observability" && (
+                  <div class="vis-card">
+                    <div class="vis-head">
+                      <span>telemetry-stream · roadmap</span>
+                      <span class="vis-tag">Later</span>
+                    </div>
+                    <div class="telemetry-vis">
+                      <div class="metric-row">
+                        <span class="metric-name">p95 latency</span>
+                        <div class="metric-bar-bg">
+                          <div class="metric-bar-fill is-w40"></div>
+                        </div>
+                        <span class="metric-val">42 ms</span>
+                      </div>
+                      <div class="metric-row">
+                        <span class="metric-name">CPU utilization</span>
+                        <div class="metric-bar-bg">
+                          <div class="metric-bar-fill is-w28"></div>
+                        </div>
+                        <span class="metric-val">28%</span>
+                      </div>
+                      <div class="metric-row">
+                        <span class="metric-name">Active replicas</span>
+                        <div class="metric-bar-bg">
+                          <div class="metric-bar-fill is-w65 is-green"></div>
+                        </div>
+                        <span class="metric-val">2 -&gt; 4</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {phase.id === "autopilot" && (
+                  <div class="vis-card">
+                    <div class="vis-head">
+                      <span>autopilot-loop · roadmap</span>
+                      <span class="vis-tag">Later</span>
+                    </div>
+                    <div class="autopilot-vis">
+                      <div class="auto-step is-a1">
+                        <span class="auto-num">01</span>
+                        <span>Detect health regression</span>
+                      </div>
+                      <div class="auto-step is-a2">
+                        <span class="auto-num">02</span>
+                        <span>Isolate faulty revision</span>
+                      </div>
+                      <div class="auto-step is-a3">
+                        <span class="auto-num">03</span>
+                        <span>Rollback within policy</span>
+                      </div>
+                      <div class="auto-step is-a4 is-ok">
+                        <span class="auto-num">04</span>
+                        <span>Verify HTTP 200 &amp; audit</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="explorer-footnote">
+        Deploy &amp; Diagnose is live today. Next and Later capabilities represent planned roadmap milestones.
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const explorer = document.getElementById("roadmap-explorer");
+    if (!explorer) return;
+
+    const tabs = Array.from(explorer.querySelectorAll<HTMLButtonElement>("[data-phase-index]"));
+    const panels = Array.from(explorer.querySelectorAll<HTMLElement>("[data-phase-panel]"));
+    if (!tabs.length || !panels.length) return;
+
+    let current = 0;
+    let userLocked = false;
+    let timer: ReturnType<typeof setInterval> | null = null;
+
+    function activate(idx: number) {
+      current = idx;
+      tabs.forEach((t, i) => {
+        const active = i === idx;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      panels.forEach((p, i) => {
+        const active = i === idx;
+        p.classList.toggle("is-active", active);
+        p.hidden = !active;
+      });
+    }
+
+    function startCycle() {
+      if (userLocked || timer) return;
+      timer = setInterval(() => {
+        activate((current + 1) % tabs.length);
+      }, 3000);
+    }
+
+    function stopCycle() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => {
+        userLocked = true;
+        stopCycle();
+        activate(idx);
+      });
+    });
+
+    activate(0);
+    startCycle();
+  })();
+</script>
+
+<style>
+  .arch-explorer-section {
+    padding: 5.5rem 1.5rem;
+  }
+
+  .arch-explorer-container {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 2.75rem;
+  }
+
+  .section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.8125rem;
+    color: #cbd5e1;
+    margin-bottom: 1.25rem;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #a78bfa;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: #f8fafc;
+    margin: 0 0 0.85rem;
+    line-height: 1.15;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  .explorer-shell {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 1.25rem;
+  }
+
+  .explorer-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .explorer-tab {
+    text-align: left;
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .explorer-tab:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .explorer-tab.is-active {
+    background: #161a24;
+    border-color: rgba(167, 139, 250, 0.52);
+  }
+
+  .tab-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .tab-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    padding: 0.12rem 0.5rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+  }
+
+  .tab-badge.is-live {
+    color: #86efac;
+    background: rgba(74, 222, 128, 0.1);
+    border-color: rgba(74, 222, 128, 0.28);
+  }
+
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #4ade80;
+  }
+
+  .tab-status-text {
+    font-size: 0.72rem;
+    color: #64748b;
+  }
+
+  .tab-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #f8fafc;
+  }
+
+  .explorer-stage {
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+
+  .explorer-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .explorer-panel[hidden] {
+    display: none;
+  }
+
+  .panel-meta {
+    margin-bottom: 0.65rem;
+  }
+
+  .panel-pill {
+    display: inline-block;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    background: rgba(167, 139, 250, 0.1);
+    border: 1px solid rgba(167, 139, 250, 0.28);
+    color: #c4b5fd;
+  }
+
+  .panel-pill.is-live {
+    background: rgba(74, 222, 128, 0.1);
+    border-color: rgba(74, 222, 128, 0.28);
+    color: #86efac;
+  }
+
+  .panel-title {
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: #f8fafc;
+    margin: 0 0 0.65rem;
+    letter-spacing: -0.02em;
+  }
+
+  .panel-desc {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: #94a3b8;
+    margin: 0 0 1rem;
+  }
+
+  .panel-highlights {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .panel-highlights li {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.875rem;
+    color: #cbd5e1;
+  }
+
+  .hl-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background: #a78bfa;
+    flex-shrink: 0;
+  }
+
+  .vis-card {
+    background: #0d0f14;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .vis-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 0.95rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    color: #94a3b8;
+  }
+
+  .vis-tag {
+    padding: 0.1rem 0.45rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+  }
+
+  .vis-tag.is-live {
+    background: rgba(74, 222, 128, 0.12);
+    color: #86efac;
+  }
+
+  .vis-terminal {
+    padding: 1rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.65;
+  }
+
+  .vis-cmd {
+    color: #f8fafc;
+    margin-bottom: 0.5rem;
+  }
+
+  .vis-step-row {
+    color: #94a3b8;
+    animation: fadeRow 4.2s infinite;
+  }
+
+  .vis-step-row.is-s2 {
+    animation-delay: 0.5s;
+  }
+
+  .vis-step-row.is-s3 {
+    animation-delay: 1s;
+  }
+
+  .vis-step-row.is-ok {
+    color: #4ade80;
+  }
+
+  @keyframes fadeRow {
+    0%, 15% { opacity: 0.45; }
+    35%, 85% { opacity: 1; }
+    100% { opacity: 0.45; }
+  }
+
+  .mcp-flow-vis {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .mcp-node {
+    padding: 0.55rem 0.8rem;
+    border-radius: 8px;
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #e2e8f0;
+  }
+
+  .mcp-node.is-accent {
+    border-color: rgba(167, 139, 250, 0.45);
+    color: #c4b5fd;
+  }
+
+  .mcp-node.is-ok {
+    border-color: rgba(74, 222, 128, 0.4);
+    color: #86efac;
+  }
+
+  .mcp-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-left: 0.75rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    color: #94a3b8;
+  }
+
+  .mcp-packet {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #a78bfa;
+    animation: packetPulse 2s ease-in-out infinite;
+  }
+
+  .mcp-packet.is-delayed {
+    background: #4ade80;
+    animation-delay: 0.9s;
+  }
+
+  @keyframes packetPulse {
+    0%, 100% { transform: translateY(-2px); opacity: 0.45; }
+    50% { transform: translateY(2px); opacity: 1; }
+  }
+
+  .telemetry-vis {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .metric-row {
+    display: grid;
+    grid-template-columns: 110px 1fr 54px;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .metric-name {
+    color: #94a3b8;
+  }
+
+  .metric-bar-bg {
+    height: 6px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+  }
+
+  .metric-bar-fill {
+    height: 100%;
+    border-radius: 9999px;
+    background: #a78bfa;
+    animation: barBreath 3s ease-in-out infinite;
+  }
+
+  .metric-bar-fill.is-green {
+    background: #4ade80;
+  }
+
+  .metric-bar-fill.is-w40 { width: 40%; }
+  .metric-bar-fill.is-w28 { width: 28%; animation-delay: 0.6s; }
+  .metric-bar-fill.is-w65 { width: 65%; animation-delay: 1.2s; }
+
+  @keyframes barBreath {
+    0%, 100% { opacity: 0.75; }
+    50% { opacity: 1; }
+  }
+
+  .metric-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    color: #e2e8f0;
+    text-align: right;
+  }
+
+  .autopilot-vis {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .auto-step {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 0.8125rem;
+    color: #cbd5e1;
+    animation: fadeRow 4s infinite;
+  }
+
+  .auto-step.is-a2 { animation-delay: 0.6s; }
+  .auto-step.is-a3 { animation-delay: 1.2s; }
+  .auto-step.is-a4 { animation-delay: 1.8s; }
+
+  .auto-step.is-ok {
+    border-color: rgba(74, 222, 128, 0.35);
+    color: #86efac;
+  }
+
+  .auto-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    color: #a78bfa;
+  }
+
+  .auto-step.is-ok .auto-num {
+    color: #4ade80;
+  }
+
+  .explorer-footnote {
+    margin-top: 0.9rem;
+    font-size: 0.8125rem;
+    color: #64748b;
+    text-align: center;
+  }
+
+  @media (max-width: 960px) {
+    .explorer-tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .explorer-panel {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .arch-explorer-section {
+      padding: 4rem 1rem;
+    }
+
+    .explorer-shell {
+      padding: 0.9rem;
+    }
+
+    .explorer-tabs {
+      grid-template-columns: 1fr;
+    }
+
+    .explorer-stage {
+      padding: 1rem;
+    }
+
+    .metric-row {
+      grid-template-columns: 92px 1fr 48px;
+      gap: 0.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vis-step-row,
+    .mcp-packet,
+    .metric-bar-fill,
+    .auto-step {
+      animation: none !important;
+      opacity: 1 !important;
+    }
+  }
+</style>
