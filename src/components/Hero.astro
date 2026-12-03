@@ -368,7 +368,7 @@
   .hero-panel-fill {
     height: 100%;
     width: 33.33%;
-    background: linear-gradient(90deg, #4ade80, #a78bfa);
+    background: #a78bfa;
     transition: width 0.35s ease;
   }
 
@@ -386,23 +386,12 @@
   }
 
   .deploy-step.is-active {
-    border-color: rgba(74, 222, 128, 0.45);
-    background: rgba(74, 222, 128, 0.05);
+    border-color: rgba(167, 139, 250, 0.45);
+    background: rgba(167, 139, 250, 0.06);
     transform: translateX(3px);
   }
 
-  .deploy-step.is-active[data-hero-step="2"] {
-    border-color: rgba(167, 139, 250, 0.48);
-    background: rgba(167, 139, 250, 0.06);
-  }
-
   .deploy-step.is-active .step-icon-box {
-    border-color: rgba(74, 222, 128, 0.35);
-    background: rgba(74, 222, 128, 0.1);
-    color: #4ade80;
-  }
-
-  .deploy-step.is-active[data-hero-step="2"] .step-icon-box {
     border-color: rgba(167, 139, 250, 0.35);
     background: rgba(167, 139, 250, 0.12);
     color: #c4b5fd;

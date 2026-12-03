@@ -19,9 +19,7 @@
   body {
     background-color: #0b0c10;
     background-image:
-      radial-gradient(ellipse 90% 45% at 50% -8%, rgba(139, 92, 246, 0.12), rgba(56, 189, 248, 0.04) 48%, transparent 75%),
-      radial-gradient(circle 540px at 8% 45%, rgba(139, 92, 246, 0.05), transparent 70%),
-      radial-gradient(circle 580px at 92% 82%, rgba(74, 222, 128, 0.035), transparent 72%);
+      radial-gradient(ellipse 85% 42% at 50% -6%, rgba(167, 139, 250, 0.08), transparent 72%);
     background-repeat: no-repeat;
     background-attachment: fixed;
     min-height: 100vh;

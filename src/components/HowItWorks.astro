@@ -73,7 +73,7 @@
 
 <style>
   .product-journey {
-    padding: 4rem 1.5rem 3.5rem;
+    padding: 3.75rem 1.5rem;
     border-top: 1px solid rgba(255, 255, 255, 0.06);
   }
 
@@ -264,6 +264,12 @@
   @keyframes flowPacketVertical {
     0% { transform: translateY(-16px); }
     100% { transform: translateY(36px); }
+  }
+
+  @media (max-width: 640px) {
+    .product-journey {
+      padding: 2.75rem 1.15rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
