@@ -38,29 +38,53 @@ const benefits = [
 
 const roadmapGroups = [
   {
+    id: "today",
     label: "Available Today",
     live: true,
+    summary: "Core operational capabilities available to approved early-access builders right now.",
+    previewTitle: "cli + mcp + dashboard · active",
+    previewLines: [
+      "$ nixora deploy ./ai-app -> container + HTTPS ready",
+      "mcp: coding agent connected (deploy, logs, diagnose)",
+      "dashboard: live deployment status & diagnostics",
+    ],
     items: [
       "CLI-driven application deployment workflows",
-      "Automated application containerization",
-      "Deployment configuration & routing",
-      "Managed HTTPS deployment",
-      "Deployment status & root-cause diagnostics",
+      "MCP integrations for AI coding agents",
+      "Web dashboard for deployments & status",
+      "Automated application containerization & routing",
+      "Managed HTTPS & root-cause diagnostics",
     ],
   },
   {
+    id: "dev",
     label: "In Development",
     live: false,
+    summary: "Capabilities actively being refined and expanded for upcoming early-access releases.",
+    previewTitle: "companion + workflow upgrades · in dev",
+    previewLines: [
+      "companion: natural-language operational assistance",
+      "dashboard: expanded project & revision controls",
+      "workflows: enhanced multi-service deployment pipelines",
+    ],
     items: [
       "AI Companion improvements",
-      "MCP integrations for AI coding agents",
-      "Enhanced deployment workflows",
       "Web dashboard improvements",
+      "Enhanced deployment workflows",
+      "Expanded permission & audit controls",
     ],
   },
   {
+    id: "later",
     label: "Coming Later",
     live: false,
+    summary: "Our longer-term direction toward continuous, autonomous software and agent operations.",
+    previewTitle: "autonomous ops · roadmap",
+    previewLines: [
+      "voice: hands-free operational commands & approvals",
+      "remediation: automated detection & safe rollbacks",
+      "governance: policy-bounded multi-agent workflows",
+    ],
     items: [
       "Voice-driven AI operations",
       "Autonomous troubleshooting & remediation",
@@ -115,7 +139,7 @@ const faqs = [
   },
   {
     q: "What features will I get access to?",
-    a: "Approved early-access builders currently receive access to Nixora's CLI deployment workflow, automated containerization, HTTPS hosting, and failure diagnostics. Upcoming capabilities such as the AI Companion, MCP workflows, and web dashboard will roll out as they mature.",
+    a: "Approved early-access builders currently receive access to Nixora's CLI deployment workflow, MCP integrations for AI coding agents, web dashboard, automated containerization, HTTPS hosting, and failure diagnostics. Upcoming capabilities such as AI Companion improvements and autonomous lifecycle workflows will roll out as they mature.",
   },
   {
     q: "When will early access begin?",
@@ -186,9 +210,9 @@ const breadcrumbSchema = {
           </div>
 
           <div class="ea-status-strip">
-            <span><i class="dot-live" aria-hidden="true"></i> Available today: CLI deploy &amp; diagnosis</span>
+            <span><i class="dot-live" aria-hidden="true"></i> Available today: CLI, MCP &amp; Web Dashboard</span>
             <span class="strip-sep" aria-hidden="true">·</span>
-            <span>In development: AI Companion &amp; MCP</span>
+            <span>In development: AI Companion</span>
             <span class="strip-sep" aria-hidden="true">·</span>
             <span>{earlyAccessConfig.tentativeLaunchDate}</span>
           </div>
@@ -231,7 +255,7 @@ const breadcrumbSchema = {
             </div>
             <div class="contrast-row is-nixora">
               <span class="contrast-tag is-accent">Nixora's direction</span>
-              <p>Tell Nixora the outcome you need and let one operational layer deploy, diagnose, and manage it.</p>
+              <p>Deploy via CLI, MCP, or Web Dashboard today, evolving toward an intelligent operational layer for apps and agents.</p>
             </div>
           </div>
         </div>
@@ -280,11 +304,12 @@ const breadcrumbSchema = {
         <div class="readiness-board">
           {
             roadmapGroups.map((group) => (
-              <div class="readiness-col">
+              <div class={`readiness-col ${group.live ? "is-live-col" : ""}`}>
                 <div class="readiness-head">
                   <span class={`status-dot ${group.live ? "is-live" : ""}`} aria-hidden="true"></span>
                   <span class="readiness-label">{group.label}</span>
                 </div>
+                <p class="rd-summary">{group.summary}</p>
                 <ul class="readiness-list">
                   {group.items.map((item) => (
                     <li>{item}</li>
@@ -343,8 +368,8 @@ const breadcrumbSchema = {
 
         <div class="faq-accordion">
           {
-            faqs.map((item, idx) => (
-              <details class="faq-row" name="early-access-faq" open={idx === 0}>
+            faqs.map((item) => (
+              <details class="faq-row" name="early-access-faq">
                 <summary class="faq-q">
                   <span>{item.q}</span>
                   <span class="faq-chevron" aria-hidden="true">+</span>
@@ -744,7 +769,12 @@ const breadcrumbSchema = {
     background: #12151d;
     border: 1px solid rgba(255, 255, 255, 0.07);
     border-radius: 10px;
-    padding: 1rem 1.1rem;
+    padding: 1.05rem 1.15rem;
+    transition: border-color 0.2s ease;
+  }
+
+  .contrast-row:hover {
+    border-color: rgba(255, 255, 255, 0.14);
   }
 
   .contrast-row.is-nixora {
@@ -787,6 +817,11 @@ const breadcrumbSchema = {
     display: flex;
     flex-direction: column;
     gap: 0.45rem;
+    transition: background-color 0.2s ease;
+  }
+
+  .benefit-cell:hover {
+    background: rgba(167, 139, 250, 0.04);
   }
 
   .ea-num {
@@ -809,7 +844,7 @@ const breadcrumbSchema = {
     margin: 0;
   }
 
-  /* Unified 3-Column Readiness Board */
+  /* Clean 3-Column Readiness Board */
   .readiness-board {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -822,6 +857,15 @@ const breadcrumbSchema = {
   .readiness-col {
     padding: 1.5rem;
     border-right: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background-color 0.2s ease;
+  }
+
+  .readiness-col:hover {
+    background: rgba(255, 255, 255, 0.015);
+  }
+
+  .readiness-col.is-live-col {
+    background: rgba(74, 222, 128, 0.02);
   }
 
   .readiness-col:last-child {
@@ -832,9 +876,16 @@ const breadcrumbSchema = {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    padding-bottom: 0.85rem;
-    margin-bottom: 0.9rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .rd-summary {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: #94a3b8;
+    margin: 0 0 1rem;
   }
 
   .status-dot {
