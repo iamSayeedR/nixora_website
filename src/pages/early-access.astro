@@ -155,37 +155,53 @@ const breadcrumbSchema = {
   jsonLd={breadcrumbSchema}
 >
   <div class="ea-page">
-    <!-- Section 1: Hero -->
+    <!-- Section 1: Hero (First Fold with Sign-Up Form) -->
     <section class="ea-section ea-hero">
-      <div class="ea-container ea-hero-inner">
-        <div class="ea-kicker">
-          <span class="kicker-dot" aria-hidden="true"></span>
-          <span>{earlyAccessConfig.programStatus}</span>
+      <div class="ea-container ea-hero-grid">
+        <div class="ea-hero-copy">
+          <div class="ea-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>{earlyAccessConfig.programStatus}</span>
+          </div>
+
+          <h1 class="ea-hero-title">
+            Be Among the First to Experience the Future of AI Operations.
+          </h1>
+
+          <p class="ea-hero-lead">
+            Get early access to Nixora, the operational layer for AI-generated software and AI agents. Experience a simpler way to deploy, manage, troubleshoot, and operate software.
+          </p>
+
+          <p class="ea-hero-sub">
+            Join our early access community and help shape the future of intelligent software operations.
+          </p>
+
+          <div class="ea-hero-actions">
+            <a href="#early-access-register" class="shiny-cta" data-ea-cta="hero">
+              <span>Join the Early Access Program</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="cta-icon" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="ea-status-strip">
+            <span><i class="dot-live" aria-hidden="true"></i> Available today: CLI deploy &amp; diagnosis</span>
+            <span class="strip-sep" aria-hidden="true">·</span>
+            <span>In development: AI Companion &amp; MCP</span>
+            <span class="strip-sep" aria-hidden="true">·</span>
+            <span>{earlyAccessConfig.tentativeLaunchDate}</span>
+          </div>
         </div>
 
-        <h1 class="ea-hero-title">
-          Be Among the First to Experience the Future of AI Operations.
-        </h1>
-
-        <p class="ea-hero-lead">
-          Get early access to Nixora, the operational layer for AI-generated software and AI agents. Experience a simpler way to deploy, manage, troubleshoot, and operate software.
-        </p>
-
-        <div class="ea-hero-actions">
-          <a href="#early-access-register" class="shiny-cta" data-ea-cta="hero">
-            <span>Join the Early Access Program</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="cta-icon" aria-hidden="true">
-              <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
-            </svg>
-          </a>
-        </div>
-
-        <div class="ea-status-strip">
-          <span><i class="dot-live" aria-hidden="true"></i> Available today: CLI deploy &amp; diagnosis</span>
-          <span class="strip-sep" aria-hidden="true">·</span>
-          <span>In development: AI Companion &amp; MCP</span>
-          <span class="strip-sep" aria-hidden="true">·</span>
-          <span>{earlyAccessConfig.tentativeLaunchDate}</span>
+        <div id="early-access-register" class="ea-hero-form-slot">
+          <div class="ea-form-intro">
+            <h2 class="ea-form-heading">Get Your Early Access Invitation.</h2>
+            <p class="ea-form-sub">
+              Register your interest and stay informed about early access announcements, product updates, and onboarding.
+            </p>
+          </div>
+          <EarlyAccess />
         </div>
       </div>
     </section>
@@ -314,20 +330,7 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    <!-- Section 6: Existing Registration Form (Unmodified Component) -->
-    <section id="early-access-register" class="ea-section ea-register-section">
-      <div class="ea-container">
-        <div class="ea-register-banner">
-          <span class="ea-num">Get Your Early Access Invitation.</span>
-          <p class="ea-subtitle">
-            Be among the first to experience Nixora. Register your interest and stay informed about early access announcements, product updates, and onboarding.
-          </p>
-        </div>
-      </div>
-      <EarlyAccess />
-    </section>
-
-    <!-- Section 7: FAQ (Clean Accordion Panel) -->
+    <!-- Section 6: FAQ (Clean Accordion Panel) -->
     <section class="ea-section">
       <div class="ea-container">
         <div class="section-header">
@@ -341,7 +344,7 @@ const breadcrumbSchema = {
         <div class="faq-accordion">
           {
             faqs.map((item, idx) => (
-              <details class="faq-row" open={idx === 0}>
+              <details class="faq-row" name="early-access-faq" open={idx === 0}>
                 <summary class="faq-q">
                   <span>{item.q}</span>
                   <span class="faq-chevron" aria-hidden="true">+</span>
@@ -435,8 +438,10 @@ const breadcrumbSchema = {
         e.preventDefault();
         trackEvent("early_access_cta_click", { cta_location: btn.dataset.eaCta || "unknown" });
         const target = document.getElementById("early-access-register");
+        const nameInput = document.getElementById("name") as HTMLInputElement | null;
         if (target) {
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => nameInput?.focus({ preventScroll: true }), 350);
         }
       });
     });
@@ -455,6 +460,18 @@ const breadcrumbSchema = {
         }, 2400);
       }
     }
+
+    // Exclusive FAQ accordion: opening one closes any other open item
+    const faqRows = Array.from(document.querySelectorAll<HTMLDetailsElement>(".faq-accordion .faq-row"));
+    faqRows.forEach((row) => {
+      row.addEventListener("toggle", () => {
+        if (row.open) {
+          faqRows.forEach((other) => {
+            if (other !== row && other.open) other.open = false;
+          });
+        }
+      });
+    });
 
     const formSection = document.getElementById("early-access");
     const form = document.getElementById("waitlist-form");
@@ -506,7 +523,7 @@ const breadcrumbSchema = {
   }
 
   .ea-hero {
-    padding: 4.5rem 1.5rem 3rem;
+    padding: 4rem 1.5rem 3rem;
   }
 
   .ea-container {
@@ -514,9 +531,16 @@ const breadcrumbSchema = {
     margin: 0 auto;
   }
 
-  .ea-hero-inner {
-    max-width: 780px;
-    text-align: center;
+  .ea-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .ea-hero-copy {
+    text-align: left;
+    min-width: 0;
   }
 
   .ea-kicker {
@@ -529,7 +553,7 @@ const breadcrumbSchema = {
     border: 1px solid rgba(255, 255, 255, 0.08);
     font-size: 0.8125rem;
     color: #cbd5e1;
-    margin-bottom: 1.15rem;
+    margin-bottom: 1.1rem;
   }
 
   .kicker-dot {
@@ -540,25 +564,33 @@ const breadcrumbSchema = {
   }
 
   .ea-hero-title {
-    font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+    font-size: clamp(2rem, 3.6vw, 2.95rem);
     font-weight: 600;
     letter-spacing: -0.03em;
     line-height: 1.1;
     color: #f8fafc;
-    margin: 0 0 1.1rem;
+    margin: 0 0 1rem;
   }
 
   .ea-hero-lead {
-    font-size: 1.0625rem;
+    font-size: 1.02rem;
     line-height: 1.65;
+    color: #cbd5e1;
+    margin: 0 0 0.65rem;
+    max-width: 560px;
+  }
+
+  .ea-hero-sub {
+    font-size: 0.9375rem;
+    line-height: 1.6;
     color: #94a3b8;
-    margin: 0 auto 1.75rem;
-    max-width: 650px;
+    margin: 0 0 1.5rem;
+    max-width: 540px;
   }
 
   .ea-hero-actions {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   .cta-icon {
@@ -567,16 +599,63 @@ const breadcrumbSchema = {
   }
 
   .ea-status-strip {
-    margin-top: 1.75rem;
-    padding-top: 1.25rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
     border-top: 1px solid rgba(255, 255, 255, 0.06);
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     flex-wrap: wrap;
-    gap: 0.5rem 0.85rem;
+    gap: 0.45rem 0.75rem;
     font-size: 0.8125rem;
     color: #94a3b8;
+  }
+
+  .ea-hero-form-slot {
+    min-width: 0;
+  }
+
+  .ea-form-intro {
+    margin-bottom: 0.85rem;
+  }
+
+  .ea-form-heading {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #f8fafc;
+    margin: 0 0 0.35rem;
+    line-height: 1.25;
+  }
+
+  .ea-form-sub {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  .ea-hero-form-slot :global(#early-access) {
+    padding: 0 !important;
+  }
+
+  .ea-hero-form-slot :global(.early-access-content) {
+    max-width: 100%;
+  }
+
+  .ea-hero-form-slot :global(.early-access-layout) {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+  }
+
+  .ea-hero-form-slot :global(.early-access-copy) {
+    display: none !important;
+  }
+
+  .ea-hero-form-slot :global(.early-access-card) {
+    width: 100%;
+    max-width: 100%;
   }
 
   .ea-status-strip span {
@@ -950,6 +1029,13 @@ const breadcrumbSchema = {
 
     .readiness-col {
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+  }
+
+  @media (max-width: 960px) {
+    .ea-hero-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
     }
   }
 
