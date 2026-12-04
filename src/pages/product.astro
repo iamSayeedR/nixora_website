@@ -9,6 +9,7 @@ import Architecture from '../components/Architecture.astro';
 import AgentWorkflow from "../components/AgentWorkflow.astro";
 import AICompanion from "../components/AICompanion.astro";
 import ProductEvolution from "../components/ProductEvolution.astro";
+import SecurityTrust from "../components/SecurityTrust.astro";
 import FinalCTA from "../components/FinalCTA.astro";
 
 
@@ -37,8 +38,8 @@ const breadcrumbSchema = {
 ---
 
 <InnerLayout
-  title="Nixora Product Architecture & Roadmap"
-  description="Nixora product architecture: deployment and diagnosis live today, MCP access next, monitoring, scaling, and governance on the roadmap."
+  title="Nixora Product | AI Application Deployment, Operations & Lifecycle Roadmap"
+  description="Explore Nixora's AI deployment platform: CLI deployment and failure diagnosis available today, AI Companion and MCP agent workflows in development, and autonomous lifecycle management on the roadmap."
   jsonLd={breadcrumbSchema}
 >
   <ProductHero />
@@ -49,6 +50,7 @@ const breadcrumbSchema = {
   <LifecycleIntelligence />
   <ProductEvolution/>
   <ProductArchitecture />
+  <SecurityTrust />
 
   <FinalCTA />
 </InnerLayout>

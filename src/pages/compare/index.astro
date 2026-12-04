@@ -6,7 +6,7 @@ const comparisons = [
   {
     title: "Nixora vs Vercel",
     slug: "/compare/nixora-vs-vercel/",
-    tag: "DEVELOPER PLATFORMS",
+    tag: "Developer platforms",
     headline: "Frontend Edge Cloud vs Full-Stack AI Control Plane",
     description: "Compare Vercel's Git-first web platform against Nixora's control plane built specifically for full-stack AI-generated applications, persistent runtimes, and autonomous agents.",
     pills: ["Next.js / Edge Functions", "Background Containers", "Persistent WebSockets"],
@@ -18,7 +18,7 @@ const comparisons = [
   {
     title: "Nixora vs Traditional Cloud",
     slug: "/compare/nixora-vs-traditional-cloud/",
-    tag: "CLOUD INFRASTRUCTURE",
+    tag: "Cloud infrastructure",
     headline: "Manual DevOps Plumbing vs Automated Control Plane",
     description: "Compare manual Dockerfiles, cloud server provisioning, and ingress configuration (AWS, GCP, DigitalOcean) against Nixora's zero-config CLI deployment and diagnostic engine.",
     pills: ["Dockerfiles & VPCs", "Zero-Config Ingress", "Autonomous Diagnostics"],
@@ -31,45 +31,45 @@ const comparisons = [
 
 const matrixRows = [
   {
-    feature: "Core Runtime Architecture",
-    traditional: "Raw virtual machines or container clusters",
-    vercel: "Serverless functions and edge middleware",
-    nixora: "Persistent isolated lightweight containers",
+    feature: "Primary Product Focus",
+    traditional: "Broad cloud infrastructure & managed services (AWS)",
+    vercel: "Application deployment, frontend edge & serverless (Vercel) / app infra (Railway)",
+    nixora: "Intelligent operational layer for AI software & agents",
     nixoraHighlight: true
   },
   {
-    feature: "Deployment Workflow",
-    traditional: "Manual SSH, Dockerfiles, or Terraform scripts",
-    vercel: "Git push repository triggers",
-    nixora: "Single CLI command (<code>nixora deploy</code>)",
+    feature: "Operational Interaction Model",
+    traditional: "IAM, consoles, Terraform, or custom automation",
+    vercel: "Git push, dashboards, and service templates",
+    nixora: "CLI today; natural-language & voice AI Companion (in development)",
     nixoraHighlight: true
   },
   {
-    feature: "Time to First Live URL",
-    traditional: "20–45 minutes of manual config",
-    vercel: "2–5 minutes (depends on build queue)",
-    nixora: "&lt;15 seconds automated",
+    feature: "Deployment & Runtime Setup",
+    traditional: "Full control via VPCs, ECS/EKS, EC2, or IaC",
+    vercel: "Managed builds, hosting, and service runtimes",
+    nixora: "Zero-config container deployment via <code>nixora deploy</code> (available today)",
     nixoraHighlight: true
   },
   {
-    feature: "Long-Running Agents & WebSockets",
-    traditional: "Yes (requires custom server setup)",
-    vercel: "Strict timeout limits (10s–60s)",
-    nixora: "First-class persistent compute & WebSockets",
+    feature: "Failure Diagnosis",
+    traditional: "CloudWatch logs & manual metric correlation",
+    vercel: "Build logs and runtime log streams",
+    nixora: "Root-cause deployment diagnosis (available today)",
     nixoraHighlight: true
   },
   {
-    feature: "Failure Diagnosis Engine",
-    traditional: "Raw stdout / CloudWatch log searching",
-    vercel: "Build failure logs only",
-    nixora: "Built-in root cause analysis (<code>nixora diagnose</code>)",
+    feature: "Agent-Native Infrastructure (MCP)",
+    traditional: "Custom API / SDK wiring required",
+    vercel: "CLI/API integrations",
+    nixora: "MCP-based agent workflows & scoped permissions (in development)",
     nixoraHighlight: true
   },
   {
-    feature: "Model Context Protocol (MCP) Support",
-    traditional: "Manual custom implementation",
-    vercel: "Unsupported for persistent sockets",
-    nixora: "Native control plane for MCP servers",
+    feature: "Autonomous Lifecycle Operations",
+    traditional: "Manual runbooks & third-party APM tooling",
+    vercel: "Autoscaling and deployment rollbacks",
+    nixora: "Continuous monitoring, remediation & governance (long-term vision)",
     nixoraHighlight: true
   }
 ];
@@ -77,30 +77,39 @@ const matrixRows = [
 const paradigms = [
   {
     num: "01",
-    name: "Traditional Cloud Infrastructure",
-    platforms: "AWS · Google Cloud · DigitalOcean",
-    description: "Raw virtual machines and managed Kubernetes clusters providing complete flexibility at the cost of continuous DevOps overhead.",
-    pros: "Complete operational control, customizable VPCs",
-    cons: "Manual Dockerfiles, port mappings, and reverse proxy maintenance",
-    bestFor: "Enterprise teams with dedicated full-time DevOps engineers"
+    name: "Vercel",
+    platforms: "Frontend & Serverless Application Deployment",
+    description: "Focuses on application deployment, preview workflows, and global edge/serverless hosting for modern web apps.",
+    pros: "Fast Git-push previews, edge routing, and mature frontend DX",
+    cons: "Built around web deployment workflows rather than an AI operations companion",
+    bestFor: "Teams focused primarily on Next.js, web apps, and serverless endpoints"
   },
   {
     num: "02",
-    name: "Frontend & Serverless Clouds",
-    platforms: "Vercel · Netlify · Cloudflare Pages",
-    description: "Git-integrated deployment platforms purpose-built for frontend web frameworks and serverless execution models.",
-    pros: "Instant Git-push preview links, edge CDN routing",
-    cons: "Strict execution timeouts, stateless compute constraints for agents",
-    bestFor: "Next.js websites, static landing pages, and frontend-heavy SaaS"
+    name: "Railway",
+    platforms: "Application Infrastructure & Service Deployment",
+    description: "Focuses on developer-friendly application infrastructure, managed databases, and multi-service deployments.",
+    pros: "Clean canvas UI, persistent services, and quick database provisioning",
+    cons: "Still requires developers to manage service config and troubleshooting manually",
+    bestFor: "Developers wanting managed service hosting without AWS complexity"
   },
   {
     num: "03",
-    name: "AI Control Plane (Nixora)",
-    platforms: "Nixora Platform & CLI",
-    description: "A unified operational execution layer designed from the ground up for the speed and architecture of AI-generated software and agents.",
-    pros: "Zero-config containerization, automated HTTPS, and instant diagnosis",
-    cons: "Targeted at modern AI code and agents rather than legacy monolithic stacks",
-    bestFor: "Developers and teams shipping AI-built applications & autonomous agents",
+    name: "AWS & Cloud Hyperscalers",
+    platforms: "AWS · Google Cloud · Azure",
+    description: "Provides a broad cloud infrastructure and managed services ecosystem with deep configurability at global scale.",
+    pros: "Complete architectural flexibility, compliance, and raw cloud primitives",
+    cons: "High operational overhead across IAM, networking, containers, and debugging",
+    bestFor: "Organizations with dedicated platform and DevOps engineering teams"
+  },
+  {
+    num: "04",
+    name: "Nixora",
+    platforms: "Intelligent Operational Layer for AI Software & Agents",
+    description: "Aims to become an intelligent operational layer that executes and manages deployment, diagnosis, and agent workflows.",
+    pros: "Zero-config CLI deploy & diagnosis today; AI Companion & MCP workflows in development",
+    cons: "Currently in private preview; broader lifecycle and autonomous features are on the roadmap",
+    bestFor: "Builders and teams shipping AI-generated software and agents",
     isFeatured: true
   }
 ];
@@ -757,14 +766,12 @@ const breadcrumbSchema = {
   }
 
   .tradeoff-label {
-    font-size: 0.6875rem;
+    font-size: 0.72rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
   }
 
-  .label-pro { color: #4ade80; }
-  .label-con { color: #f87171; }
+  .label-pro { color: #cbd5e1; }
+  .label-con { color: #94a3b8; }
 
   .tradeoff-val {
     color: #a1a1aa;
@@ -781,11 +788,9 @@ const breadcrumbSchema = {
   }
 
   .best-for-label {
-    font-size: 0.6875rem;
+    font-size: 0.72rem;
     font-weight: 600;
-    color: #71717a;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
+    color: #94a3b8;
   }
 
   .best-for-text {

@@ -196,7 +196,28 @@ const nixoraSchema = {
   <a href="#main-content" class="skip-link">Skip to content</a>
   <CursorGlow />
   <slot />
-  <ScrollEffects /> 
+  <ScrollEffects />
+  <script is:inline>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var utms = new URLSearchParams();
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+        var v = params.get(k);
+        if (v) utms.set(k, v);
+      });
+      var qs = utms.toString();
+      if (qs) {
+        try {
+          var obj = {};
+          utms.forEach(function (val, key) { obj[key] = val; });
+          sessionStorage.setItem("nixora_ea_utm", JSON.stringify(obj));
+        } catch (e) {}
+        document.querySelectorAll('a[href="/early-access"]').forEach(function (a) {
+          a.setAttribute("href", "/early-access?" + qs);
+        });
+      }
+    })();
+  </script>
   <style>
     .skip-link {
       position: absolute;

@@ -2,9 +2,9 @@
 const phases = [
   {
     id: "today",
-    tabLabel: "Today",
+    tabLabel: "Available today",
     subLabel: "Deploy & Diagnose",
-    status: "Live today",
+    status: "Available today",
     live: true,
     title: "CLI deployment and failure diagnosis",
     description:
@@ -17,47 +17,47 @@ const phases = [
   },
   {
     id: "next",
-    tabLabel: "Next",
-    subLabel: "MCP & Agent Access",
+    tabLabel: "In development",
+    subLabel: "MCP, Companion & Dashboard",
     status: "In development",
     live: false,
-    title: "Structured agent control via MCP",
+    title: "Structured agent control & AI Companion",
     description:
-      "Expose deployment, log inspection, and live verification as structured tools for AI coding agents and web dashboards.",
+      "Expose deployment, log inspection, and live verification as structured MCP tools alongside natural-language and voice workflows.",
     highlights: [
       "Native MCP server for coding agents",
       "Project & revision web dashboard",
-      "Scoped tokens and action audit logs",
+      "Scoped permissions and action audit trails",
     ],
   },
   {
     id: "observability",
-    tabLabel: "Later",
-    subLabel: "Observability & Scaling",
-    status: "Roadmap",
+    tabLabel: "Long-term vision",
+    subLabel: "Monitoring & Optimization",
+    status: "Long-term vision",
     live: false,
-    title: "Telemetry, routing, and elastic scaling",
+    title: "Continuous monitoring and optimization",
     description:
-      "Correlate runtime metrics with deployment revisions, route traffic safely, and scale workloads with demand.",
+      "Correlate runtime metrics with deployment revisions, optimize resource allocation, and scale workloads safely.",
     highlights: [
-      "Revision-aware latency & error telemetry",
-      "Zero-downtime traffic shifting",
-      "Automatic horizontal scaling policies",
+      "Revision-aware latency & error monitoring",
+      "Infrastructure optimization & traffic routing",
+      "Agent runtime lifecycle management",
     ],
   },
   {
     id: "autopilot",
-    tabLabel: "Later",
-    subLabel: "Governance & Autopilot",
-    status: "Roadmap",
+    tabLabel: "Long-term vision",
+    subLabel: "Governance & Autonomy",
+    status: "Long-term vision",
     live: false,
-    title: "Policy-bounded autonomous operations",
+    title: "Autonomous remediation & multi-agent workflows",
     description:
-      "Enforce team guardrails while allowing Nixora to detect regressions, isolate faulty revisions, and verify recovery.",
+      "Enforce team guardrails while allowing Nixora to detect regressions, remediate supported issues, and coordinate multi-agent operations.",
     highlights: [
-      "Policy guardrails & approval thresholds",
-      "Automated rollback on health regressions",
-      "Continuous post-deploy verification",
+      "Advanced governance & approval policies",
+      "Autonomous remediation & safe rollbacks",
+      "Multi-agent operational workflows",
     ],
   },
 ];
@@ -166,8 +166,8 @@ const phases = [
                 {phase.id === "observability" && (
                   <div class="vis-card">
                     <div class="vis-head">
-                      <span>telemetry-stream · roadmap</span>
-                      <span class="vis-tag">Later</span>
+                      <span>telemetry-stream · preview</span>
+                      <span class="vis-tag">Long-term vision</span>
                     </div>
                     <div class="telemetry-vis">
                       <div class="metric-row">
@@ -198,8 +198,8 @@ const phases = [
                 {phase.id === "autopilot" && (
                   <div class="vis-card">
                     <div class="vis-head">
-                      <span>autopilot-loop · roadmap</span>
-                      <span class="vis-tag">Later</span>
+                      <span>autopilot-loop · preview</span>
+                      <span class="vis-tag">Long-term vision</span>
                     </div>
                     <div class="autopilot-vis">
                       <div class="auto-step is-a1">
@@ -228,7 +228,7 @@ const phases = [
       </div>
 
       <div class="explorer-footnote">
-        Deploy &amp; Diagnose is live today. Next and Later capabilities represent planned roadmap milestones.
+        Available today: CLI deployment &amp; failure diagnosis. In development and Long-term vision tabs show planned workflows and sample telemetry.
       </div>
     </div>
   </div>
