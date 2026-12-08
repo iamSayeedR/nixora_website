@@ -22,9 +22,15 @@ const {
   googleVerification
 } = Astro.props;
 
+const vercelOrigin = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : null;
 const siteUrl = "https://nixora.co.in/";
-const imageUrl = new URL(image, siteUrl).href;
-const imageUrlWebp = new URL(image.replace(/\.png$/, '.webp'), siteUrl).href;
+const imageOrigin = vercelOrigin ?? siteUrl;
+const imageUrl = new URL(image, imageOrigin).href;
+const imageUrlWebp = new URL(image.replace(/\.png$/, '.webp'), imageOrigin).href;
 const logoUrl = new URL("/logo-full.jpg", siteUrl).href;
 
 // Enhanced Nixora Entity Schema (@graph) per claude-seo E-E-A-T & Schema guidelines
@@ -136,6 +142,7 @@ const nixoraSchema = {
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={imageUrl} />
+  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:site_name" content="Nixora" />
