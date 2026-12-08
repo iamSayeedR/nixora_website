@@ -57,6 +57,7 @@ const roadmapGroups = [
     live: false,
     summary: "Actively being built for upcoming early-access releases.",
     items: [
+      "Nixora CLI workflow",
       "Credits ledger & referral tracking",
       "LLM-powered remediation & AI Companion",
       "SigNoz observability on Web Dashboard",
@@ -113,7 +114,7 @@ const timelineSteps = [
   {
     step: "03",
     title: "Product Exploration",
-    description: "Experience available CLI deployment and diagnostic workflows.",
+    description: "Experience available Web Dashboard and MCP deployment and diagnostic workflows.",
   },
   {
     step: "04",
@@ -182,7 +183,11 @@ const breadcrumbSchema = {
 
 <InnerLayout
   title="Nixora Early Access | Experience the Future of AI Operations"
-  description="Join the Nixora Early Access Program. Discover intelligent deployment, AI-powered software operations, and the future of AI infrastructure."
+  description="Get early access to Nixora, the intelligent operational platform for AI-generated applications and agents. Explore deployment, diagnostics, AI Companion, voice-enabled Copilot and the future of autonomous operations."
+  ogTitle="Experience the Future of AI Software & Agent Operations"
+  ogDescription="Your AI builds software and agents. Nixora is building the intelligence to run them. Join Nixora Early Access and be part of the journey towards intelligent deployment, AI-powered operations and autonomous software management."
+  twitterTitle="Nixora Early Access | AI Software & Agent Operations"
+  twitterDescription="Discover a new way to deploy, operate and manage AI-generated applications and agents. Join Nixora Early Access."
   jsonLd={breadcrumbSchema}
 >
   <div class="ea-page">
@@ -217,9 +222,9 @@ const breadcrumbSchema = {
           </div>
 
           <div class="ea-status-strip">
-            <span><i class="dot-live" aria-hidden="true"></i> Available today: CLI, MCP &amp; Web Dashboard</span>
+            <span><i class="dot-live" aria-hidden="true"></i> Available today: Web Dashboard &amp; MCP</span>
             <span class="strip-sep" aria-hidden="true">·</span>
-            <span>In development: AI Companion</span>
+            <span>In development: CLI &amp; AI Companion</span>
             <span class="strip-sep" aria-hidden="true">·</span>
             <span>{earlyAccessConfig.tentativeLaunchDate}</span>
           </div>
@@ -262,7 +267,7 @@ const breadcrumbSchema = {
             </div>
             <div class="contrast-row is-nixora">
               <span class="contrast-tag is-accent">Nixora's direction</span>
-              <p>Deploy via CLI, MCP, or Web Dashboard today, evolving toward an intelligent operational layer for apps and agents.</p>
+              <p>Deploy via Web Dashboard or MCP today (CLI in development), evolving toward an intelligent operational layer for apps and agents.</p>
             </div>
           </div>
         </div>
