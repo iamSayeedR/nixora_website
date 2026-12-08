@@ -39,60 +39,63 @@ const benefits = [
 const roadmapGroups = [
   {
     id: "today",
-    label: "Available Today",
+    label: "Available Today (Pilot V1)",
     live: true,
-    summary: "Core operational capabilities available to approved early-access builders right now.",
-    previewTitle: "cli + mcp + dashboard · active",
-    previewLines: [
-      "$ nixora deploy ./ai-app -> container + HTTPS ready",
-      "mcp: coding agent connected (deploy, logs, diagnose)",
-      "dashboard: live deployment status & diagnostics",
-    ],
+    summary: "Web Dashboard & MCP Server capabilities live for early pilot builders.",
     items: [
-      "CLI-driven application deployment workflows",
-      "MCP integrations for AI coding agents",
-      "Web dashboard for deployments & status",
-      "Automated application containerization & routing",
-      "Managed HTTPS & root-cause diagnostics",
+      "Org-scoped workloads & GitHub / bundle deploy",
+      "Vite, Astro, static Next.js & Cloudflare Workers",
+      "Pre-flight checks, release diffs & secret scan",
+      "Production approvals, smoke tests & Lighthouse",
+      "Error-code knowledge base & streamed logs",
+      "MCP tools for deploy, status & diagnostics",
     ],
   },
   {
     id: "dev",
     label: "In Development",
     live: false,
-    summary: "Capabilities actively being refined and expanded for upcoming early-access releases.",
-    previewTitle: "companion + workflow upgrades · in dev",
-    previewLines: [
-      "companion: natural-language operational assistance",
-      "dashboard: expanded project & revision controls",
-      "workflows: enhanced multi-service deployment pipelines",
-    ],
+    summary: "Actively being built for upcoming early-access releases.",
     items: [
-      "AI Companion improvements",
-      "Web dashboard improvements",
-      "Enhanced deployment workflows",
-      "Expanded permission & audit controls",
+      "Credits ledger & referral tracking",
+      "LLM-powered remediation & AI Companion",
+      "SigNoz observability on Web Dashboard",
+      "Multi-service deployment pipelines",
     ],
   },
   {
     id: "later",
     label: "Coming Later",
     live: false,
-    summary: "Our longer-term direction toward continuous, autonomous software and agent operations.",
-    previewTitle: "autonomous ops · roadmap",
-    previewLines: [
-      "voice: hands-free operational commands & approvals",
-      "remediation: automated detection & safe rollbacks",
-      "governance: policy-bounded multi-agent workflows",
-    ],
+    summary: "Longer-term direction toward autonomous operations.",
     items: [
       "Voice-driven AI operations",
       "Autonomous troubleshooting & remediation",
       "Application lifecycle management",
       "Advanced monitoring & optimization",
-      "AI agent infrastructure & management",
-      "Advanced governance & permissions",
+      "AI agent infrastructure & governance",
     ],
+  },
+];
+
+const creditsPaths = [
+  {
+    badge: "20 Credits",
+    title: "Early-user reward",
+    description:
+      "Granted once per eligible account after you verify your account, receive early access, and complete your first successful Nixora deployment.",
+  },
+  {
+    badge: "10 Credits / referral",
+    title: "Referral reward (up to 5)",
+    description:
+      "Earned when a referred developer joins with your code, verifies, gets approved, deploys successfully, and stays in good standing for 7 days.",
+  },
+  {
+    badge: "No 1-month expiry",
+    title: "Founding benefit & rules",
+    description:
+      "Founding participants may receive additional launch-phase benefits. Credits are non-transferable internal promotional rewards (not cash, crypto, or AI tokens).",
   },
 ];
 
@@ -139,7 +142,11 @@ const faqs = [
   },
   {
     q: "What features will I get access to?",
-    a: "Approved early-access builders currently receive access to Nixora's CLI deployment workflow, MCP integrations for AI coding agents, web dashboard, automated containerization, HTTPS hosting, and failure diagnostics. Upcoming capabilities such as AI Companion improvements and autonomous lifecycle workflows will roll out as they mature.",
+    a: "Pilot V1 includes the Web Dashboard (Vite, Astro, static Next.js, and Cloudflare SSR Workers from GitHub or source bundles, pre-flight checks, secret scans, production approvals, smoke tests, Lighthouse, and logs) plus MCP Server tools (list_deployments, get_diagnostic_report, create_deployment). LLM-based remediation and SigNoz integration are in development.",
+  },
+  {
+    q: "How do Nixora Credits and the referral programme work?",
+    a: "Under the proposed Founding Builder Programme, eligible early users receive 20 Nixora Credits after verifying their account, receiving early access, and completing their first successful deployment, plus 10 additional Credits per qualifying referral (up to 5 referrals; 7-day good-standing and anti-abuse checks apply). Credits have no one-month expiry during the initial programme, are non-transferable promotional rewards (not cash, crypto, or AI tokens), and have no fixed currency value. The Credits wallet and referral tracking are being rolled out alongside early access.",
   },
   {
     q: "When will early access begin?",
@@ -189,7 +196,7 @@ const breadcrumbSchema = {
           </div>
 
           <h1 class="ea-hero-title">
-            Be Among the First to Experience the Future of AI Operations.
+            Be Among the First to Experience the Future of AI Operations
           </h1>
 
           <p class="ea-hero-lead">
@@ -220,7 +227,7 @@ const breadcrumbSchema = {
 
         <div id="early-access-register" class="ea-hero-form-slot">
           <div class="ea-form-intro">
-            <h2 class="ea-form-heading">Get Your Early Access Invitation.</h2>
+            <h2 class="ea-form-heading">Get Your Early Access Invitation</h2>
             <p class="ea-form-sub">
               Register your interest and stay informed about early access announcements, product updates, and onboarding.
             </p>
@@ -239,7 +246,7 @@ const breadcrumbSchema = {
               <span class="kicker-dot" aria-hidden="true"></span>
               <span>What is Nixora</span>
             </div>
-            <h2 class="ea-h2">AI Creates Software. Nixora Makes It Work.</h2>
+            <h2 class="ea-h2">AI Creates Software. Nixora Makes It Work</h2>
             <p class="ea-body">
               AI can now generate applications, backend services, and AI agents. Yet deploying, configuring, operating, troubleshooting, and managing them in production remains complicated.
             </p>
@@ -270,7 +277,7 @@ const breadcrumbSchema = {
             <span class="kicker-dot" aria-hidden="true"></span>
             <span>Early access benefits</span>
           </div>
-          <h2 class="ea-h2">More Than Early Access. A Chance to Shape What Comes Next.</h2>
+          <h2 class="ea-h2">More Than Early Access. A Chance to Shape What Comes Next</h2>
         </div>
 
         <div class="benefits-board">
@@ -295,7 +302,7 @@ const breadcrumbSchema = {
             <span class="kicker-dot" aria-hidden="true"></span>
             <span>Product readiness</span>
           </div>
-          <h2 class="ea-h2">Explore What Nixora Is Building.</h2>
+          <h2 class="ea-h2">Explore What Nixora Is Building</h2>
           <p class="ea-subtitle">
             Clear separation between what is live today, what is actively in development, and our long-term roadmap.
           </p>
@@ -322,6 +329,70 @@ const breadcrumbSchema = {
       </div>
     </section>
 
+    <!-- Section 4B: Founding Builder Credits & Referral Programme -->
+    <section id="credits-programme" class="ea-section">
+      <div class="ea-container">
+        <div class="ea-panel credits-split">
+          <div class="credits-copy">
+            <div class="ea-kicker">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              <span>Founding Builder Programme · Proposed rollout</span>
+            </div>
+            <h2 class="ea-h2">Earn Nixora Credits for Early Participation &amp; Referrals</h2>
+            <p class="ea-body">
+              Join early, complete your first deployment, and invite fellow builders. Founding participants earn credits with no one-month expiry and may receive additional launch-phase benefits.
+            </p>
+
+            <ul class="credits-rules">
+              {
+                creditsPaths.map((item) => (
+                  <li>
+                    <strong>{item.title}</strong>
+                    <span>{item.description}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <aside class="credits-ledger-card" aria-label="Founding Builder Credits summary">
+            <div class="ledger-head">
+              <span class="ledger-title">Founding Builder Ledger</span>
+              <span class="ledger-status">Proposed rollout</span>
+            </div>
+
+            <div class="ledger-hero">
+              <div class="ledger-total">Up to 70</div>
+              <div class="ledger-sub">Nixora Credits (20 deploy + up to 50 referrals)</div>
+            </div>
+
+            <div class="ledger-rows">
+              <div class="ledger-row">
+                <span class="ledger-label">First successful deployment</span>
+                <span class="ledger-val is-accent">+20 Credits</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-label">Qualifying referral (max 5)</span>
+                <span class="ledger-val">+10 / referral</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-label">Expiry window</span>
+                <span class="ledger-val">No 1-month limit</span>
+              </div>
+              <div class="ledger-row">
+                <span class="ledger-label">Referral standing check</span>
+                <span class="ledger-val">7 days active</span>
+              </div>
+            </div>
+
+            <p class="ledger-note">
+              Internal promotional rewards (not cash, crypto, or AI tokens) with no fixed currency value. Self-referrals and bots are ineligible.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- Section 5: Early Access Timeline -->
     <section class="ea-section">
       <div class="ea-container">
@@ -330,7 +401,7 @@ const breadcrumbSchema = {
             <span class="kicker-dot" aria-hidden="true"></span>
             <span>Early access timeline</span>
           </div>
-          <h2 class="ea-h2">Your Journey with Nixora Starts Here.</h2>
+          <h2 class="ea-h2">Your Journey with Nixora Starts Here</h2>
           <p class="ea-launch-note">
             Tentative wider launch: <strong>{earlyAccessConfig.tentativeLaunchDate}</strong>
           </p>
@@ -386,7 +457,7 @@ const breadcrumbSchema = {
     <section class="ea-section ea-final">
       <div class="ea-container">
         <div class="ea-final-card">
-          <h2 class="ea-h2">Help Shape the Future of AI Software Operations.</h2>
+          <h2 class="ea-h2">Help Shape the Future of AI Software Operations</h2>
           <p class="ea-subtitle">
             Join the Nixora Early Access Program and become part of the next generation of intelligent software infrastructure.
           </p>
@@ -481,7 +552,7 @@ const breadcrumbSchema = {
         setInterval(() => {
           idx = (idx + 1) % steps.length;
           steps.forEach((s, i) => s.classList.toggle("is-active", i === idx));
-          if (fill) fill.style.width = `${((idx + 1) / steps.length) * 100}%`;
+          if (fill) fill.style.transform = `scaleX(${(idx + 1) / steps.length})`;
         }, 2400);
       }
     }
@@ -647,7 +718,7 @@ const breadcrumbSchema = {
   .ea-form-heading {
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     font-size: 1.35rem;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: -0.02em;
     color: #f8fafc;
     margin: 0 0 0.35rem;
@@ -704,12 +775,12 @@ const breadcrumbSchema = {
   .section-header {
     text-align: center;
     max-width: 700px;
-    margin: 0 auto 2.25rem;
+    margin: 0 auto 2rem;
   }
 
   .ea-h2 {
     font-size: clamp(1.65rem, 3vw, 2.3rem);
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: -0.025em;
     color: #f8fafc;
     margin: 0 0 0.75rem;
@@ -811,28 +882,29 @@ const breadcrumbSchema = {
   }
 
   .benefit-cell {
-    padding: 1.35rem;
+    padding: 1.5rem;
     border-right: 1px solid rgba(255, 255, 255, 0.06);
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
-    transition: background-color 0.2s ease;
+    gap: 0.5rem;
+    transition: background-color 0.2s ease-out;
   }
 
   .benefit-cell:hover {
-    background: rgba(167, 139, 250, 0.04);
+    background: rgba(255, 255, 255, 0.015);
   }
 
   .ea-num {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
     font-size: 0.75rem;
     color: #c4b5fd;
   }
 
   .ea-h3 {
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: 500;
     color: #f8fafc;
     margin: 0;
   }
@@ -886,6 +958,134 @@ const breadcrumbSchema = {
     line-height: 1.55;
     color: #94a3b8;
     margin: 0 0 1rem;
+  }
+
+  /* Founding Builder Credits & Referral Split */
+  .credits-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .credits-rules {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .credits-rules li {
+    padding: 0.875rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .credits-rules li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .credits-rules strong {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .credits-rules span {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: #94a3b8;
+  }
+
+  .credits-ledger-card {
+    background: #12151d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .ledger-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .ledger-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #f8fafc;
+  }
+
+  .ledger-status {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #94a3b8;
+  }
+
+  .ledger-hero {
+    padding: 0.25rem 0;
+  }
+
+  .ledger-total {
+    font-size: 2rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: #f8fafc;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ledger-sub {
+    margin-top: 0.25rem;
+    font-size: 0.8125rem;
+    color: #94a3b8;
+  }
+
+  .ledger-rows {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .ledger-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.625rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.8125rem;
+  }
+
+  .ledger-label {
+    color: #94a3b8;
+  }
+
+  .ledger-val {
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    color: #e2e8f0;
+    text-align: right;
+  }
+
+  .ledger-val.is-accent {
+    color: #c4b5fd;
+  }
+
+  .ledger-note {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: #64748b;
   }
 
   .status-dot {
@@ -951,9 +1151,11 @@ const breadcrumbSchema = {
 
   .timeline-fill {
     height: 100%;
-    width: 20%;
+    width: 100%;
     background: #a78bfa;
-    transition: width 0.35s ease;
+    transform-origin: left;
+    transform: scaleX(0.2);
+    transition: transform 0.35s ease-out;
   }
 
   .timeline-steps {
@@ -1073,13 +1275,28 @@ const breadcrumbSchema = {
 
   @media (max-width: 1024px) {
     .benefits-board,
-    .readiness-board,
     .timeline-steps {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+  }
+
+  @media (max-width: 720px) {
+    .readiness-board {
+      grid-template-columns: 1fr;
+    }
 
     .readiness-col {
+      border-right: none;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .readiness-col:last-child {
+      border-bottom: none;
+    }
+
+    .credits-split {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
     }
   }
 
@@ -1116,6 +1333,7 @@ const breadcrumbSchema = {
     .benefit-cell,
     .readiness-col {
       border-right: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .ea-final-card {
